@@ -56,8 +56,9 @@ Rules:
 
 ## Output Skeleton
 
-1. Output sections must distinguish complete deliverables from focused follow-ups. Require the declared format for complete deliverables, preserve label order, and omit inapplicable sections; answer focused follow-ups directly.
-2. The shared output contract must remain consistent across skills; update it in all skills at once.
+1. Lead with the direct conclusion or answer in the user's language.
+2. Reserve inline markers and structured output blocks for complete standalone milestones (proposals, reviews, or branch closeouts), omitting inapplicable fields; answer conversational follow-ups, clarifications, and small agile tweaks directly without boilerplate headers.
+3. Keep shared output expectations consistent across all skills in the suite.
 
 ## Skill Maintenance
 

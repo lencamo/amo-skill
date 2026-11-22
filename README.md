@@ -2,77 +2,34 @@
 
 English | [中文](./README.zh-CN.md)
 
-Amo skills for engineering work: planning, implementation, verification, and writing, used as needed.
+Amo skills for engineering work: design, preview, implementation, review, delivery, and writing, used as needed.
 
 ## Skills
 
 | Skill | Responsibility |
 | :--- | :--- |
-| [`amo-workflow`](skills/amo-workflow/SKILL.md) | Coordinate lightweight or staged delivery, evidence, approvals, and resumable progress |
-| [`amo-feature`](skills/amo-feature/SKILL.md) | Design new features |
-| [`amo-improve`](skills/amo-improve/SKILL.md) | Plan intentional changes to existing behavior |
-| [`amo-fix`](skills/amo-fix/SKILL.md) | Diagnose bugs and plan fixes |
-| [`amo-refactor`](skills/amo-refactor/SKILL.md) | Reshape structure, ownership, and module boundaries |
-| [`amo-research`](skills/amo-research/SKILL.md) | Research external implementations and reusable approaches |
-| [`amo-best`](skills/amo-best/SKILL.md) | Reassess existing proposals and tradeoffs |
-| [`amo-detail`](skills/amo-detail/SKILL.md) | Explain how a discussed proposal will be implemented and how behavior will change |
+| [`amo-design`](skills/amo-design/SKILL.md) | Pre-coding feature or behavior design, bug root-cause diagnosis, structural refactoring, proposal pressure-testing, implementation breakdown, and external research |
 | [`amo-preview`](skills/amo-preview/SKILL.md) | Preview UI changes with entry guidance and connected interactions across product types |
-| [`amo-implement`](skills/amo-implement/SKILL.md) | Implement defined proposals and verify results, balancing code efficiency, concision, readability, and maintainability |
-| [`amo-review`](skills/amo-review/SKILL.md) | Risk-proportionate static correctness and bug review |
-| [`amo-check`](skills/amo-check/SKILL.md) | Verify review feedback, current need for action, and consequences if unchanged |
-| [`amo-draft`](skills/amo-draft/SKILL.md) | Write focused documentation and copy |
-| [`amo-deliver`](skills/amo-deliver/SKILL.md) | Close out finished work: experience, risk-based independent review, focused repair rechecks, and delivery |
+| [`amo-implement`](skills/amo-implement/SKILL.md) | Implement defined changes and verify results, balancing code efficiency, concision, readability, and maintainability |
+| [`amo-review`](skills/amo-review/SKILL.md) | Read-only risk-proportionate static correctness review and review-feedback verification |
+| [`amo-deliver`](skills/amo-deliver/SKILL.md) | Coordinate lightweight or staged delivery, risk-gated independent review, focused repair rechecks, and closeout |
+| [`amo-draft`](skills/amo-draft/SKILL.md) | Write focused documentation and copy free of conversation or process noise |
 
 ## Workflow
 
-When feature delivery or continuation needs coordination, use `amo-workflow` to choose a lightweight or staged path and coordinate the applicable skills. Standalone edits, questions, and reviews can use the relevant skill directly.
-
 ```text
 You describe the requirement
-    ↓
-Is the requirement already clear?
-    ├─ Yes → Implement directly
-    │
-    └─ Needs discussion → Choose the relevant skill
-                          ├─ New feature: amo-feature
-                          ├─ Change existing behavior: amo-improve
-                          ├─ Fix a bug: amo-fix
-                          └─ Refactor: amo-refactor
-                              ↓
-                          Form a concrete proposal
-                              ↓
-                          Add support as needed:
-                          · Research external approaches: amo-research
-                          · Reassess the proposal: amo-best
-                          · Explain implementation details: amo-detail
-                          · Preview the UI: static image or amo-preview
-                              ↓
-                          You approve the proposal
-    ↓
-amo-implement: change the code and perform necessary verification
-    ↓
-Provide the running page or results for your acceptance
-    ↓
-amo-deliver: arrange review and closeout proportionate to risk
-    ↓
-Commit, push, merge, or deploy within your authorization
+  ├─ Clear / bounded edit ──────────────────────► amo-implement
+  └─ Needs diagnosis, design, or challenge ─────► amo-design (+ optional amo-preview)
+                                                       ↓ (approved)
+                                                  amo-implement (code + focused verification)
+                                                       ↓
+                                                  amo-deliver (risk-gated amo-review + closeout)
 ```
 
-The agent selects skills as needed; users do not need to invoke each one, and not every task traverses every step. “Clear → Implement directly” reuses existing execution authorization; discussing a proposal alone does not authorize code changes. Standalone implementation also hands off to `amo-deliver` when the same task reaches its first delivery closeout. Simple tasks combine stages without defaulting to independent review or a full test suite; complex tasks receive the verification their risks require. Commit, push, merge, and deployment follow their respective authorization and the user's specified order; an earlier commit does not count as user acceptance. A push-only request reuses valid verification without restarting the entire flow.
+The agent selects skills as needed; users do not need to invoke each one, and simple tasks combine stages without unnecessary ceremony. Conversational follow-ups and small adjustments answer directly; structured summaries are reserved for complete proposals, reviews, and branch closeouts.
 
-For UI acceptance, the agent hands over the actual page link and entry path, what to inspect, a current screenshot when available, and the actual browser/service state. Prototype or sample data and access limitations remain explicit; tasks without UI changes omit this handoff.
-
-`amo-review` can perform standalone functional review; `amo-deliver` coordinates independent review during delivery. Use `amo-check` for feedback that needs verification, then recheck only the scope affected by repairs. Use `amo-draft` for documentation and copy at any stage as needed.
-
-During delivery, `amo-deliver` reuses valid review coverage and selects the remaining review by risk:
-
-| Change | Path |
-| :--- | :--- |
-| Pure presentation | Implement → applicable self-check/page verification → deliver; independent review only when requested or required. |
-| Bounded logic repair | Inspect direct callers → implement and focused tests → one direct independent review → repair and targeted recheck as needed → deliver. |
-| Complex or high-risk change | Resolve necessary decisions → staged implementation/verification → in-depth independent review → focused repair/recheck → deliver. |
-
-A bounded storage/API repair can use a lightweight process while retaining critical failure-path checks. Direct review uses one independent session applying `amo-review`; the local Claude `/code-review` is an optional executor, not an extra mandatory pass. Honor explicit tool/reviewer requirements. The coordinator evaluates feedback using `amo-check`, retains settled decisions, and reuses valid evidence. A clear bounded repair may close with focused regression evidence and implementer verification; new critical or complex risks need independent recheck. Do not re-review each commit or rewrite reports at stage transitions. Report changes and actual self-test results briefly, with material gaps and authorized Git status.
+During delivery, `amo-deliver` selects review depth by risk: pure presentation changes reuse self-checks and page verification; small `<30`-line bounded follow-up tweaks on an already-reviewed branch close via targeted main-session verification; initial branch closeouts and changes touching storage writes, migrations, concurrency, permissions, money, or shared contracts use one fresh read-only `amo-review` session. Commit, push, merge, and deployment each follow explicit authorization.
 
 See [RESOLVER](skills/RESOLVER.md) for routing rules.
 

@@ -1,120 +1,56 @@
 {
   "name": "amo-skill",
-  "description": "Agent workflow skills for design, implementation, review, and documentation.",
+  "description": "Agent workflow skills for design, UI preview, implementation, review, delivery, and documentation.",
   "owner": {
     "name": "lencamo"
   },
   "plugins": [
     {
+      "name": "amo-design",
+      "description": "Use before coding to design a new feature, adjust existing behavior, diagnose a bug root cause, plan a structural refactor, pressure-test an existing proposal (\"is this best?\"), expand implementation details, or research external implementations. Do not use for direct small edits, coding, or reviewing implemented code.",
+      "version": "0.1.0",
+      "category": "workflow",
+      "source": "./skills/amo-design",
+      "homepage": "https://github.com/lencamo/amo-skill"
+    },
+    {
       "name": "amo-preview",
       "description": "Build or revise interactive UI proposal previews that guide users from familiar entry points to proposed changes and demonstrate how they work. Use across web, mobile, and admin interfaces before implementation, not for raster images, production code, or UX audits.",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "category": "workflow",
       "source": "./skills/amo-preview",
       "homepage": "https://github.com/lencamo/amo-skill"
     },
     {
-      "name": "amo-workflow",
-      "description": "Coordinate feature delivery or resume active work, choosing a lightweight or staged process by scope and risk. Not for standalone questions or isolated implementation, design, diagnosis, or review requests without delivery coordination.",
-      "version": "0.11.0",
-      "category": "workflow",
-      "source": "./skills/amo-workflow",
-      "homepage": "https://github.com/lencamo/amo-skill"
-    },
-    {
-      "name": "amo-feature",
-      "description": "Use when the user asks how to design or implement a new feature, capability, workflow, page, API, or behavior before coding. Do not use for bug fixes, intentional changes to existing behavior, pure refactors, or second-pass solution challenges.",
-      "version": "0.3.0",
-      "category": "workflow",
-      "source": "./skills/amo-feature",
-      "homepage": "https://github.com/lencamo/amo-skill"
-    },
-    {
-      "name": "amo-improve",
-      "description": "Use when the user asks how to improve, extend, adjust, or redesign an existing feature or behavior before coding. Do not use for brand-new features, broken behavior, pure refactors, or second-pass solution challenges.",
-      "version": "0.3.0",
-      "category": "workflow",
-      "source": "./skills/amo-improve",
-      "homepage": "https://github.com/lencamo/amo-skill"
-    },
-    {
-      "name": "amo-fix",
-      "description": "Use when the user asks why existing behavior is broken, incorrect, flaky, regressed, unexpected, or runtime/build behavior is failing and wants a bug-fix approach before coding. Do not use for planned feature changes, pure refactors, or second-pass solution challenges.",
-      "version": "0.3.0",
-      "category": "workflow",
-      "source": "./skills/amo-fix",
-      "homepage": "https://github.com/lencamo/amo-skill"
-    },
-    {
-      "name": "amo-refactor",
-      "description": "Use when the user asks how to refactor, split modules, clarify architecture, move ownership, reduce coupling, or fix unclear state, data-flow, or component boundaries before coding. Do not use for ordinary feature work, bug fixes, or second-pass solution challenges.",
-      "version": "0.3.0",
-      "category": "workflow",
-      "source": "./skills/amo-refactor",
-      "homepage": "https://github.com/lencamo/amo-skill"
-    },
-    {
-      "name": "amo-best",
-      "description": "Use when the user challenges an existing proposal, asks whether it is the best solution, asks for a better approach, or wants second-pass review of the chosen best-standard, tradeoffs, scope, compatibility, risk, or refactor depth before implementation.",
-      "version": "0.3.0",
-      "category": "workflow",
-      "source": "./skills/amo-best",
-      "homepage": "https://github.com/lencamo/amo-skill"
-    },
-    {
-      "name": "amo-research",
-      "description": "Use when the user asks to research how competitor products, communities, or open-source projects implement a feature, find mature reusable approaches, or verify implementation alternatives with external evidence to support solution decisions. Do not use for general market analysis or solution design without external implementation research.",
-      "version": "0.3.0",
-      "category": "workflow",
-      "source": "./skills/amo-research",
-      "homepage": "https://github.com/lencamo/amo-skill"
-    },
-    {
-      "name": "amo-detail",
-      "description": "Use when the user wants an existing discussed proposal expanded into how the agent plans to implement it and how workflows, frontend behavior, backend processing, and data will change afterward. Not for initial solution design, challenging the chosen approach, coding, or code review.",
-      "version": "0.7.0",
-      "category": "workflow",
-      "source": "./skills/amo-detail",
-      "homepage": "https://github.com/lencamo/amo-skill"
-    },
-    {
       "name": "amo-implement",
-      "description": "Use when the user asks to implement an already defined proposal and verify the result, balancing code efficiency, concision, readability, and maintainability while keeping changes focused, comments useful, and frontend content free of conversation or implementation notes. Do not use for solution design, proposal explanation, or standalone code review.",
-      "version": "0.12.0",
+      "description": "Use when implementing an already defined proposal or bounded change and verifying the result, balancing code efficiency, concision, readability, and maintainability while keeping comments high-signal and frontend UI free of conversation or process notes. Do not use for open-ended solution design or standalone code review.",
+      "version": "0.13.0",
       "category": "workflow",
       "source": "./skills/amo-implement",
       "homepage": "https://github.com/lencamo/amo-skill"
     },
     {
       "name": "amo-review",
-      "description": "Review implemented functionality with risk-proportionate static checks for requirement gaps, logic errors, and bugs across workspace changes, specified commits, or a feature branch. Use when the user asks whether an implementation is correct or ready to merge. Not for code-style-only reviews, solution design, or diagnosing a known failure to choose a fix.",
-      "version": "0.10.0",
+      "description": "Read-only functional correctness review and review-feedback verification. Use to check workspace changes, commits, or a feature branch for requirement gaps, logic bugs, and regressions, or to verify existing review comments (validity, consequence if unchanged, and whether action is needed now). Do not use for writing fixes or solution design.",
+      "version": "0.11.0",
       "category": "workflow",
       "source": "./skills/amo-review",
       "homepage": "https://github.com/lencamo/amo-skill"
     },
     {
-      "name": "amo-check",
-      "description": "Use when the user asks to verify existing code review feedback from amo-review, other agents, tools, or colleagues within the current review scope. Check validity, actual consequences if unchanged, and whether action is necessary now. Not for reviewing code from scratch, designing fixes, or implementing repairs.",
-      "version": "0.5.0",
+      "name": "amo-deliver",
+      "description": "Coordinate lightweight or staged feature delivery, resume active branch work, or run final acceptance and closeout (risk-proportionate independent review, verified repairs, and release handoff). Do not use for standalone questions, pre-coding design only, or standalone read-only review without delivery closeout.",
+      "version": "0.17.0",
       "category": "workflow",
-      "source": "./skills/amo-check",
+      "source": "./skills/amo-deliver",
       "homepage": "https://github.com/lencamo/amo-skill"
     },
     {
       "name": "amo-draft",
-      "description": "Use when the user asks to write or edit development-time content, website or page copy, requirement notes, implementation docs, version notes, release notes, or temporary project documentation, especially when reference material, examples, chat history, or implementation process could pollute the target artifact.",
-      "version": "0.2.0",
+      "description": "Use when writing or editing page copy, requirement notes, implementation docs, version/release notes, or project documentation, especially when reference material, chat history, or debugging process could pollute the target artifact.",
+      "version": "0.3.0",
       "category": "workflow",
       "source": "./skills/amo-draft",
-      "homepage": "https://github.com/lencamo/amo-skill"
-    },
-    {
-      "name": "amo-deliver",
-      "description": "Use when completed feature or branch work needs final acceptance and closeout, internal or external review feedback rounds, or delivery of a reviewed branch. Automate independent final reviews and verified repairs through convergence. Not for mid-development review, single-feedback verification, or coordination from requirements onward.",
-      "version": "0.16.0",
-      "category": "workflow",
-      "source": "./skills/amo-deliver",
       "homepage": "https://github.com/lencamo/amo-skill"
     }
   ]
