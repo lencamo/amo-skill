@@ -1,18 +1,19 @@
 > 中文翻译文档，仅供人阅读。执行参考以 [review-runtime.md](../../references/review-runtime.md) 为准。
 
-# Orca 与内置 CLI 审查（Claude 与 Codex）
+# Orca 与外部 CLI 审查（Codex 与 Claude Code）
 
-在通过 Orca worker 或客户端官方内置审查命令（`Claude /code-review` 或 `Codex /review`）委派独立审查时读取。除非用户明确要求，或全局／项目规则将其设为默认终审方式，否则该运行时为可选项。
+在通过 Orca worker 或外部 CLI 审查器委派独立审查时读取。除非用户明确要求，或全局／项目规则将其设为默认终审方式，否则该运行时为可选项。
 
 ## 任务分配
 
 - 通过 Orca 派发前，先读取 `orchestration` 技能及对应版本的运行时指南。使用全新的独立审查会话，遵守指定的审查工具、异构模型交叉原则及已配置模型。
-- 按所选客户端匹配官方审查执行方式：
-  - **Codex 内置审查**：在交互式 Orca Codex 会话中执行内置 `/review`，或在范围匹配时直接执行非交互只读命令 `codex review --base <基线分支>`（或 `--uncommitted` / `--commit <sha>`，按需附简短背景说明）。
-  - **Claude Code 内置 `/code-review`**：使用官方内置 `/code-review <effort> <base-sha>..<target-sha>`（基线解析为共同祖先），不使用旧 GitHub 插件、云端 Code Review、ultrareview 或 OCR delegate。按具体风险选力度：低风险有界改动用 `low`，常规功能用 `medium`，敏感或高复杂改动用 `high`，仅特定深度排查需求用 `max`；不按档位串联重跑。
-  - **直接应用 `amo-review` 兜底**：若内置审查命令的参数形态无法覆盖特定的非连续提交／工作区组合，让该独立会话直接按 `amo-review` 模式 A 审查，不再嵌套派生新审查者。
+- 按所选客户端及其当前挂载的模型底座自动匹配审查执行器：
+  - **Codex**：在交互式 Orca Codex 会话中执行内置 `/review`，或在范围匹配时直接执行非交互只读命令 `codex review --base <基线分支>`（或 `--uncommitted` / `--commit <sha>`，按需附简短背景说明）。
+  - **Claude Code（挂载原厂 `claude-*` 模型时）**：使用官方内置 `/code-review <effort> <base-sha>..<target-sha>`（基线解析为共同祖先），不使用旧 GitHub 插件、云端 Code Review 或 ultrareview。按具体风险选力度：低风险有界改动用 `low`，常规功能用 `medium`，敏感或高复杂改动用 `high`，仅特定深度排查需求用 `max`；不按档位串联重跑。
+  - **Claude Code（挂载 `glm-*`、`qwen-*`、`deepseek-*` 等第三方兼容模型时，可由客户端配置或当前模型标识识别）**：若环境已安装 `ocr` CLI 与 `open-code-review-delegate` 技能，优先使用单线程清单式的 `/open-code-review-delegate`（传入 `--from <base-sha> --to <target-sha>` 或工作区模式），**强制保持只读（跳过其 Step 7 自动改代码步骤）**，既避免多子代理并发触发接口限流，又保证变更文件 100% 逐项核销；未安装 `ocr` 时回退直接执行 `amo-review` 模式 A。
+  - **直接应用 `amo-review` 兜底**：若上述 CLI 审查参数无法覆盖特定的非连续提交／工作区组合，让该独立会话直接按 `amo-review` 模式 A 审查，不再嵌套派生新审查者。
 - 严格保留约定的提交范围与工作区改动，不静默替换审查目标。
-- 独立审查会话及内置审查子流程须保持严格只读，不修改代码、不跑测试或构建。审查意见返回后，统一由主协调会话按 `amo-review` 模式 B（意见核验）过滤误报、收敛必改项，不重审整份 diff，也不另写第二份长报告。
+- 独立审查会话及审查子流程须保持严格只读，不修改代码、不跑测试或构建。审查意见返回后，统一由主协调会话按 `amo-review` 模式 B（意见核验）过滤误报、收敛必改项，不重审整份 diff，也不另写第二份长报告。
 
 ## 完成与清理
 
