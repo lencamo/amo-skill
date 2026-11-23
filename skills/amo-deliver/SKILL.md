@@ -2,7 +2,7 @@
 name: amo-deliver
 description: Coordinate lightweight or staged feature delivery, resume active branch work, or run final acceptance and closeout (risk-proportionate independent review, verified repairs, and release handoff). Do not use for standalone questions, pre-coding design only, or standalone read-only review without delivery closeout.
 metadata:
-  version: '0.17.0'
+  version: '0.18.0'
 ---
 
 # Amo Deliver
@@ -39,7 +39,7 @@ Avoid rubber-stamp overhead on tiny tweaks while protecting real risk boundaries
 | :--- | :--- |
 | Display text, comments, docs, or pure presentation/CSS changes without event/selector/contract impact | Reuse `amo-implement` self-checks and page inspection; no independent review needed. |
 | **Small follow-up tweak on an already-reviewed branch** (`< 30` changed lines, clear local boundary, no storage-write/migration/concurrency/auth/money/shared-contract impact, covered by focused test or live UI check) | Main session performs targeted `amo-review` check + regression verification directly; **do not** spawn another independent reviewer session. |
-| **First closeout of a feature branch**, bounded new logic, or any change touching storage writes/cleanup, migrations, concurrency, permissions, money, or cross-module contracts | Delegate **one** fresh read-only independent reviewer applying `amo-review` (if using Orca or local Claude `/code-review`, read [review-runtime.md](references/review-runtime.md) first). |
+| **First closeout of a feature branch**, bounded new logic, or any change touching storage writes/cleanup, migrations, concurrency, permissions, money, or cross-module contracts | Delegate **one** fresh read-only independent reviewer applying `amo-review` or an approved built-in CLI review engine (`Codex /review` or `Claude /code-review`; read [review-runtime.md](references/review-runtime.md) first when using Orca or built-in CLI review). |
 
 ### Feedback & Repair Convergence
 
