@@ -2,7 +2,7 @@
 name: amo-deliver
 description: Coordinate lightweight or staged feature delivery, resume active branch work, or run final acceptance and closeout (risk-proportionate independent review, verified repairs, and release handoff). Do not use for standalone questions, pre-coding design only, or standalone read-only review without delivery closeout.
 metadata:
-  version: '0.19.0'
+  version: '0.20.0'
 ---
 
 # Amo Deliver
@@ -30,6 +30,13 @@ Select mode by behavioral risk, not file count (read [modules.md](references/mod
 - **Lightweight**: requirements and boundary are clear; combine scope check → `amo-implement` & focused verification → risk-based review below → closeout.
 - **Staged**: connected multi-module business flows, schema/data cutovers, critical auth/money protections, or unresolved UI/product checkpoints; track only active stages in the project's designated task record without creating parallel status docs.
 - **Push-only**: when the user only asks to push an already-verified branch with no new invalidating edits, confirm branch/remote/commits and push within authorization immediately—never restart review or test suites.
+
+## Parallel-Branch Compatibility
+
+- Before final review at full branch closeout, compare the current delivery candidate with reviewed, closed-out, pushed revisions of other unmerged branches. Establish eligibility from existing delivery records, regardless of author. Alignment with the target branch alone is insufficient.
+- For overlapping changes, inspect diffs and shared contracts; trial integration as needed in a disposable isolated repository, cumulatively when the intended order is known. Leave source branches and worktrees untouched during the trial.
+- Choose the fixing branch by code ownership and impact. Apply independently resolvable fixes suited to the current branch and verify both standalone behavior and compatibility. Otherwise report the branch, location, reason, and proposed change; decisions or cross-branch integration follow existing authorization rules.
+- Summarize checked versions, coverage gaps, fixes, and outstanding ownership under verification and review. Reuse evidence while checked inputs remain unchanged.
 
 ## Risk-Proportionate Review Threshold
 
