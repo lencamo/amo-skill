@@ -44,7 +44,7 @@ Rules:
 - `description` should be trigger-oriented, not vague.
 - Keep the main instructions short and move details into `references/` when appropriate.
 - If execution depends on a reference file, `SKILL.md` should explicitly say to read it first.
-- Do not duplicate the same rule in both `SKILL.md` and `references/`.
+- Give shared rules one authoritative home according to responsibility; reference them from other skills or supporting files, adding only stage-specific checks.
 - Keep executable skill behavior in `SKILL.md`. Chinese docs under `docs/SKILL.zh-CN.md` are for readers and should faithfully translate the corresponding `SKILL.md` without becoming a second source of truth.
 
 ## Wording Rules
@@ -63,13 +63,15 @@ Rules:
 ## Skill Maintenance
 
 1. Do not change skill behavior unless the task explicitly requires it.
-2. Prefer structural cleanup over expanding content just to make it look more complete.
+2. Read affected skills and references before adding instructions. Prefer editing or consolidating existing rules over appending content for completeness.
 3. Do not rewrite existing skills only to force template consistency. Exception: shared contract wording (markers, skeleton sentence) stays uniform across skills.
 4. Keep trigger conditions and output expectations stable.
+5. Generalize demonstrated problems into reusable decision criteria. Keep project-specific solutions in project guidance; preserve valid exceptions instead of turning one example into a blanket rule.
+6. Validate affected skills, local links/anchors, and bilingual parity. When local installation sync is in scope, sync after validation and verify content parity.
 
 ## Versioning
 
-1. Bump every change: patch for wording or fixes, minor for new rules or behavior.
+1. For skill instruction changes, bump the affected skill: patch for wording or fixes, minor for new rules or behavior.
 2. Keep versions in sync across `SKILL.md`, `docs/SKILL.zh-CN.md`, and `marketplace.json`.
 
 ## Commit Messages
