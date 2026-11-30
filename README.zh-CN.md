@@ -9,7 +9,7 @@
 | Skill | 职责 |
 | :--- | :--- |
 | [`amo-design`](skills/amo-design/docs/SKILL.zh-CN.md) | 编码前功能与行为设计、异常根因诊断、结构与职责重构、方案复核压测、实施细节拆解及外部实现调研 |
-| [`amo-preview`](skills/amo-preview/docs/SKILL.zh-CN.md) | 跨产品场景制作带入口引导和连贯交互的界面方案预览 |
+| [`amo-preview`](skills/amo-preview/docs/SKILL.zh-CN.md) | 复用已检查产品的外观，制作渲染效果图、纯净或带标注的交互 HTML，或两者结合的界面方案预览 |
 | [`amo-implement`](skills/amo-implement/docs/SKILL.zh-CN.md) | 按明确范围实施并验证，兼顾代码效率、精炼度、可读性与可维护性 |
 | [`amo-review`](skills/amo-review/docs/SKILL.zh-CN.md) | 纯只读的按风险静态功能正确性审查与审查意见核验 |
 | [`amo-deliver`](skills/amo-deliver/docs/SKILL.zh-CN.md) | 协调轻量或分阶段交付、按风险安排独立审查、修复定向复核与收尾交接 |

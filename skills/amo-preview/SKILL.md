@@ -1,17 +1,17 @@
 ---
 name: amo-preview
-description: Build or revise interactive UI proposal previews that guide users from familiar entry points to proposed changes and demonstrate how they work. Use across web, mobile, and admin interfaces before implementation, not for raster images, production code, or UX audits.
+description: Build or revise UI proposal previews as rendered effect images, clean or annotated interactive HTML, or both, reusing the product's existing interface language. Use across web, mobile, and admin interfaces before implementation, not for illustrations, production code, or UX audits.
 metadata:
-  version: '0.4.0'
+  version: '0.6.0'
 ---
 
 # Amo Preview
 
-Make a discussed UI change discoverable, visible, and operable from the user's starting screen, using the product's existing interface language.
+Make a discussed UI change visually assessable in the requested format, using the product's existing interface language. Interactive previews also demonstrate how to reach and operate the change.
 
 ## Use When
 
-- The user wants to find a proposed feature's entry, see its resulting UI, and try key interactions before implementation.
+- The user wants effect images of a proposed UI change, or a clickable preview to find its entry and try key interactions before implementation.
 - A delivery workflow needs a concrete preview for a UI decision.
 - The user asks to revise an existing proposal preview.
 
@@ -19,31 +19,49 @@ Make a discussed UI change discoverable, visible, and operable from the user's s
 
 - The primary task is to establish missing business design (`amo-design`).
 - The user requests a generated illustration, production page implementation (`amo-implement`), or an audit of an existing experience.
-- The user explicitly requests a static-only artifact; honor that format directly.
+
+## Delivery Mode
+
+| Request | Deliverable |
+| :--- | :--- |
+| Effect images or static-only preview | Rendered screenshots of the proposed UI; no interactive HTML delivery required |
+| Clickable preview, or UI preview with no specified format | Interactive HTML in the selected presentation, with representative screenshots |
+| Both | Interactive HTML and screenshots captured from that same preview and state |
+
+## HTML Presentation
+
+Select presentation independently of delivery mode. An explicit user preference for clean or annotated HTML takes precedence over these defaults:
+
+| Scope without an explicit presentation choice | Default |
+| :--- | :--- |
+| Entirely new pages or an overall redesign | Clean HTML |
+| Localized changes to an existing interface | Annotated HTML to locate and compare changes |
+| Mixed existing and new surfaces | Mark useful existing entrances and localized changes; keep entirely new pages clean |
+
+Do not generate separate clean and annotated deliverables unless requested. Follow the contract's presentation rules for the selected surfaces.
 
 ## Workflow
 
-1. Read the discussed approach, settled decisions, project instructions, and any existing preview. Read [preview-contract.md](references/preview-contract.md) for the route, marking, artifact, and verification requirements.
+1. Read the discussed approach, settled decisions, project instructions, and any existing preview. Select the delivery mode and, for HTML, the presentation; read [preview-contract.md](references/preview-contract.md). For effect images, also read [rendered-images.md](references/rendered-images.md).
 2. Inspect the relevant running interface under the correct project and identity using available browser, device, or runtime tools. Use design files and code as supporting evidence. If inspection is unavailable, report the gap and use supplied references only as permitted by the task and project rules; do not claim an uninspected style match.
-3. Trace the familiar starting screen, necessary entrances and intermediate steps, target changes, and resulting states. Establish the per-surface change scope under the contract's fidelity rules; resolve material business uncertainty with the user.
-4. Build a local interactive HTML preview suited to the actual platform and decision, following the contract. Generate the required pages, components, or dialogs from the inspected product and agreed references; do not impose a fixed business example or page count.
-5. Apply the contract's entry guidance and change marking throughout the route, including unchanged entrances needed to reach the change.
-6. Compare represented existing screens against the inspected baseline and scoped changes, then follow the represented user path from the agreed starting screen. Exercise relevant states, mark visibility, and reset; inspect the rendered result and save representative screenshots. Record unavailable checks as gaps.
-7. Present the clickable artifact through a supported host renderer or a usable local entry, with a short starting-point/operation guide. For revisions, update the same preview and identify which version any before/after screenshot represents.
+3. Establish the per-surface changes and target states under the contract's fidelity rules; for HTML, retain the product navigation and entry paths relevant to the proposal. Resolve material business uncertainty with the user.
+4. Build the requested preview. For localized effect images, prefer temporary DOM/CSS changes in a dedicated page of the existing interface. Use isolated local HTML for new surfaces or changes that cannot be reliably represented in that page; follow the interactive contract when HTML is a deliverable.
+5. Compare the rendered result with its baseline at the intended viewports and states. Inspect the actual image files; for interactive HTML, also exercise the represented navigation, relevant states, and applicable review/reset controls. Verify the selected presentation and record unavailable checks as gaps.
+6. Present the images or clickable entry with a short viewing/operation guide. For revisions, retain the preview source where practical and tie screenshots to their actual versions.
 
 ## Key Rules
 
 - Implement only the agreed preview scope. Keep it separate from production source changes, releases, and business writes; preview requests do not authorize those operations.
-- Use synthetic data and local state for demonstrated actions. Preserve enough shared state to show their consequences across represented pages; do not wire sample saves or fulfillment actions to live endpoints.
-- Keep product content in the product UI and review controls in its surrounding preview frame. Follow the contract for change marking rather than adding implementation commentary to business screens.
-- Distinguish verified behavior, simulated behavior, and unverified style or runtime limitations.
+- Use the selected mode's data and interaction rules: existing-page captures may use task-authorized read-only content; interactive demonstrations use synthetic data and local state under the contract.
+- Keep product content in the product UI and review guidance outside it. Use the image reference or interactive contract for marking rather than adding implementation commentary to business screens.
+- Distinguish live baseline captures, proposed renders, and implemented-page acceptance screenshots; claim only the style and behavior actually verified.
 
 ## Output
 
-Lead with the clickable preview entry and operation guide in the user's language. Answer small revision follow-ups directly without repeating full reports; for a complete preview deliverable, use the compact summary below:
+Lead with the requested images or clickable entry and a short viewing/operation guide in the user's language. Answer small revision follow-ups directly without repeating full reports; for a complete preview deliverable, use the compact summary below:
 
 ```text
-🖼️ [amo-preview] <Preview entry link/path and starting operation guide>
+🖼️ [amo-preview] <Images or preview entry, with a short viewing/operation guide>
 Coverage & changes:
 Verification & gaps:
 ```
