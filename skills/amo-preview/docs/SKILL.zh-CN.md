@@ -6,7 +6,7 @@
 
 - name: `amo-preview`
 - description: 沿用产品现有界面语言，制作或修改渲染效果图、纯净或带标注的交互 HTML，或两者结合的界面方案预览。适用于实施前的网站、移动端和后台界面，不用于插画、生产代码或体验审查。
-- version: `0.7.1`
+- version: `0.8.0`
 
 # Amo Preview
 

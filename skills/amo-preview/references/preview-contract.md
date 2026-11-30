@@ -12,7 +12,7 @@ Distinguish inspected product behavior from design references and proposed chang
 
 - For previews expected to match an existing product, identify the relevant control families and their actual sources before building: for example, search, filters, actions, tabs, and pagination. Record the source and whether it is reused, adapted, or newly proposed in working notes; reading a file alone is not reuse.
 - Prefer rendering existing components with their required theme, icons, and styles. When direct use is impractical, reuse the relevant markup and styles in an isolated preview, preserving control structure and states. Do not replace a mature control with a newly styled equivalent merely because the page is new, or because its implementation is page-local rather than a shared component.
-- Choose page organization from the task and business workflow. Shared controls and visual language do not require copying a reference page's entire layout; useful grouping, side navigation, and contextual actions may remain when supported by the agreed design.
+- Reuse a source page's controls independently of its overall layout.
 - When product fidelity is required, do not substitute hand-drawn or image-generated replicas for rendered business controls. Image tools may still supply appropriate artwork, annotate, or crop a render. Explicit requests for wireframes or visual exploration may use other methods, but label those outputs accordingly rather than claiming component reuse.
 
 ## Change Scope and Fidelity
@@ -58,6 +58,8 @@ Honor the selected mode: present effect images directly; for HTML, provide the c
 For a revision, retain the same artifact entry where practical, preserve unaffected agreed behavior, and summarize the requested differences. Keep before/after screenshots tied to their actual artifact versions; clearly separate live-system captures from preview captures.
 
 ## Verification
+
+For both images and HTML, review information, operations, and copy against [UI Design Decisions](../../amo-design/SKILL.md#ui-design-decisions) before delivery; resolve unnecessary elements within the agreed scope.
 
 Compare each represented existing surface with its baseline at a comparable viewport and state. Reconcile omissions, moves, renames, replacements, merges, and state changes with the scoped changes, including content revealed by scrolling or expansion where relevant. Correct unexplained differences; a working new interaction path does not establish fidelity. If the baseline cannot be inspected, report fidelity as unverified.
 

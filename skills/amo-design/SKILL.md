@@ -2,7 +2,7 @@
 name: amo-design
 description: Use before coding to design a new feature, adjust existing behavior, diagnose a bug root cause, plan a structural refactor, pressure-test an existing proposal ("is this best?"), expand implementation details, or research external implementations. Do not use for direct small edits, coding, or reviewing implemented code.
 metadata:
-  version: '0.1.0'
+  version: '0.2.0'
 ---
 
 # Amo Design
@@ -56,6 +56,15 @@ Pick only the path matching the user's request:
    - Using the agreed proposal as primary source, trace end-to-end flow, frontend state/API bindings, backend entry points/storage changes, and deployment actions (strictly separating automatic startup migrations from manual SQL, env vars, or backfills). Do not write production code.
 5. **External Implementation Research**:
    - Inspect primary sources (source code, official docs, maintainer issues—not memory or snippets alone), link evidence, and assess reuse fit, license/version constraints, and adaptation cost.
+
+## UI Design Decisions
+
+For UI proposals, apply these decisions before selecting the layout:
+
+- Choose layout and information priority from user tasks; retaining a capability does not require showing every field or internal state in the main view.
+- Avoid repeating information across fields, statuses, and controls. Organize actions around one task's outcome; do not turn optional input into a separate task.
+- Use ordinary optional fields when sufficient; justify switches, modes, or extra steps with a concrete interaction need.
+- Retain helper copy only when it supports a decision, prevents mistakes, or explains a constraint; remove text that merely narrates an obvious action.
 
 ## Key Rules
 
