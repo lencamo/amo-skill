@@ -2,7 +2,7 @@
 name: amo-preview
 description: Build or revise UI proposal previews as rendered effect images, clean or annotated interactive HTML, or both, reusing the product's existing interface language. Use across web, mobile, and admin interfaces before implementation, not for illustrations, production code, or UX audits.
 metadata:
-  version: '0.6.0'
+  version: '0.7.1'
 ---
 
 # Amo Preview
@@ -42,7 +42,7 @@ Do not generate separate clean and annotated deliverables unless requested. Foll
 
 ## Workflow
 
-1. Read the discussed approach, settled decisions, project instructions, and any existing preview. Select the delivery mode and, for HTML, the presentation; read [preview-contract.md](references/preview-contract.md). For effect images, also read [rendered-images.md](references/rendered-images.md).
+1. Read the discussed approach, settled decisions, project instructions, applicable project UI skills, and any existing preview. Select the delivery mode and, for HTML, the presentation; read [preview-contract.md](references/preview-contract.md). For effect images, also read [rendered-images.md](references/rendered-images.md).
 2. Inspect the relevant running interface under the correct project and identity using available browser, device, or runtime tools. Use design files and code as supporting evidence. If inspection is unavailable, report the gap and use supplied references only as permitted by the task and project rules; do not claim an uninspected style match.
 3. Establish the per-surface changes and target states under the contract's fidelity rules; for HTML, retain the product navigation and entry paths relevant to the proposal. Resolve material business uncertainty with the user.
 4. Build the requested preview. For localized effect images, prefer temporary DOM/CSS changes in a dedicated page of the existing interface. Use isolated local HTML for new surfaces or changes that cannot be reliably represented in that page; follow the interactive contract when HTML is a deliverable.

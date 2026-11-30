@@ -8,6 +8,13 @@ Before choosing visual values, inspect the relevant existing screens and retain 
 
 Distinguish inspected product behavior from design references and proposed changes. If there is no existing screen, use the agreed design reference and label the new surface accordingly. Never present a screenshot of an earlier prototype as the original live system.
 
+## Component Reuse
+
+- For previews expected to match an existing product, identify the relevant control families and their actual sources before building: for example, search, filters, actions, tabs, and pagination. Record the source and whether it is reused, adapted, or newly proposed in working notes; reading a file alone is not reuse.
+- Prefer rendering existing components with their required theme, icons, and styles. When direct use is impractical, reuse the relevant markup and styles in an isolated preview, preserving control structure and states. Do not replace a mature control with a newly styled equivalent merely because the page is new, or because its implementation is page-local rather than a shared component.
+- Choose page organization from the task and business workflow. Shared controls and visual language do not require copying a reference page's entire layout; useful grouping, side navigation, and contextual actions may remain when supported by the agreed design.
+- When product fidelity is required, do not substitute hand-drawn or image-generated replicas for rendered business controls. Image tools may still supply appropriate artwork, annotate, or crop a render. Explicit requests for wireframes or visual exploration may use other methods, but label those outputs accordingly rather than claiming component reuse.
+
 ## Change Scope and Fidelity
 
 - Before building, briefly identify retained elements and additions, adjustments, replacements, merges, or removals on each represented surface. Tie changes to the user's requirements or established proposal; keep this in working notes or an existing task record.
@@ -53,6 +60,8 @@ For a revision, retain the same artifact entry where practical, preserve unaffec
 ## Verification
 
 Compare each represented existing surface with its baseline at a comparable viewport and state. Reconcile omissions, moves, renames, replacements, merges, and state changes with the scoped changes, including content revealed by scrolling or expansion where relevant. Correct unexplained differences; a working new interaction path does not establish fidelity. If the baseline cannot be inspected, report fidelity as unverified.
+
+For reused or adapted control families, compare the rendered structure, dimensions, text alignment, icon placement, spacing, and relevant states against the selected source. Check narrow-screen behavior where represented. Matching colors alone does not establish fidelity. Newly proposed controls and deliberate differences need a task-related reason; keep this comparison in working notes and summarize material gaps in the delivery.
 
 For interactive HTML, open the artifact at the agreed start and exercise the product navigation and entrances within scope. Check that the next step is discoverable, the final UI is visually assessable, and the key operation produces its expected local outcome. On annotated surfaces, verify mark purpose, shape, color, visibility, and unobstructed clicks. On clean surfaces, verify that the delivered file opens without annotations or preview-only chrome and retains the intended product controls and interactions.
 

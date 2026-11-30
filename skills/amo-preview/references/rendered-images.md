@@ -6,6 +6,7 @@ Use this workflow when the user asks to see a proposed UI as images. Follow the 
 
 - For a localized change to an available existing screen, reuse that screen's real layout, typography, components, and permitted assets. Open a dedicated temporary page in the correct project context and apply scoped DOM/CSS changes there; leave production source files untouched.
 - For a new surface, connected states, or changes that the application's rerenders would repeatedly overwrite, use isolated local HTML based on the inspected interface or agreed reference. Image-only delivery does not require exposing a clickable artifact or implementing unrelated navigation.
+- Capture image-only previews from rendered UI under [Component Reuse](preview-contract.md#component-reuse). If the application cannot run, use an isolated render; report unavailable rendering or fidelity checks.
 - When HTML and images are both requested, capture the images from that HTML's represented states. Do not maintain a separate mockup that can drift from the clickable result.
 - Use the project's browser/device tooling and artifact-location conventions. Do not impose a particular browser, viewport, framework, or business example on other projects.
 
