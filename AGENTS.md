@@ -76,7 +76,9 @@ Rules:
 
 ## Commit Messages
 
-- Include a body in every commit message with equivalent English and Chinese content under `English:` and `中文：`.
+- Include a body in every commit message using `-` bullets under `English:` and `中文：`, with equivalent content in both languages.
+- Describe the purpose and key behavior changes. For rule or workflow changes, briefly connect the prior problem to the resulting behavior; omit discussion history and file-only inventories.
+- Scale the body to the change: one or two points for simple edits, grouped by main intent for larger changes. Include version or validation details only when useful; do not force a full before/after template.
 
 ## Repository Sync
 
