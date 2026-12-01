@@ -2,7 +2,7 @@
 name: amo-implement
 description: Use when implementing an already defined proposal or bounded change and verifying the result, balancing code efficiency, concision, readability, and maintainability while keeping comments high-signal and frontend UI free of conversation or process notes. Do not use for open-ended solution design or standalone code review.
 metadata:
-  version: '0.15.0'
+  version: '0.16.0'
 ---
 
 # Amo Implement
@@ -25,7 +25,7 @@ Prefix complete stage or feature implementation summaries inline with `🔨 [amo
 ## Workflow
 
 1. Confirm scope, project conventions, and existing type contracts. Before changing a shared contract, trace its direct callers, tests, and data producers/consumers together within the repair boundary rather than discovering them piecemeal across review rounds. For UI work, confirm the actual page entry, worktree services, API/data source, and login/access state first.
-2. Implement only the changes required by the scope.
+2. Implement only the changes required by the scope. For an approved UI proposal, pin its version and agreed layout, control hierarchy, defaults, and interactions; identify necessary real-data/API differences rather than silently redesigning it.
 3. Self-check requirement completion, preserved behavior, scope discipline, and code hygiene in the diff; fix task-introduced issues immediately without scheduling a separate review for basic requirement completion.
 4. Select verification proportionate to behavioral impact:
    - Display-only text, comments, or prose: inspect diff and replacement coverage; do not run full builds or test suites unless selectors/interpolation/contracts changed.
@@ -57,7 +57,9 @@ Prefix complete stage or feature implementation summaries inline with `🔨 [amo
 ### Runtime UI Verification & Handoff
 
 - Verify UI changes against representative populated data (permitted real data or explicit local fixture, never judging layout from an empty state alone) using real pointer/keyboard interactions on the rendered entry.
+- When reusing UI components, check actual theme inheritance and detached overlays early where applicable; a component import does not establish its rendered appearance.
 - Before capturing UI handoff images, read [screenshot-framing.md](../amo-preview/references/screenshot-framing.md); keep captures comparable with the approved preview when available.
+- For an approved UI, inspect saved implementation and reference images at comparable viewports and states across the changed surfaces; correct unexplained differences. Record functional verification and visual fidelity separately: tests, builds, and code review do not establish a visual match. Report unavailable comparison as unverified, not completed acceptance.
 - When UI changes are ready for user inspection, include a brief handoff: reachable URL, shortest tab/filter path, what to inspect, current screenshots covering the changed scope when supported, and running service/browser status. Omit UI handoff for backend-only, Git, or doc tasks.
 
 ## Output

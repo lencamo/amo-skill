@@ -2,7 +2,7 @@
 name: amo-deliver
 description: Coordinate lightweight or staged feature delivery, resume active branch work, or run final acceptance and closeout (risk-proportionate independent review, verified repairs, and release handoff). Do not use for standalone questions, pre-coding design only, or standalone read-only review without delivery closeout.
 metadata:
-  version: '0.21.0'
+  version: '0.22.0'
 ---
 
 # Amo Deliver
@@ -56,6 +56,7 @@ Avoid rubber-stamp overhead on tiny tweaks while protecting real risk boundaries
 
 ## Authorization & Closeout Rules
 
+- For UI closeout, require the evidence in [Runtime UI Verification & Handoff](../amo-implement/SKILL.md#runtime-ui-verification--handoff). When work is delegated, the coordinator must inspect the changed-scope images and any approved reference, not only the worker's report; resolve unexplained differences before claiming readiness, and disclose any unverified coverage. Reuse current evidence rather than adding a separate review session or recapturing unchanged states.
 - Separate agent verification, user acceptance, `git commit`, `git push`, merge, and deployment; each state-changing Git/server action requires explicit authorization under project rules.
 - Ensure target environments for data-dependent views have verified background sync or seed readiness before recommending release merge.
 
