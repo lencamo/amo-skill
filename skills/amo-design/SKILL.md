@@ -2,7 +2,7 @@
 name: amo-design
 description: Use before coding to design a new feature, adjust existing behavior, diagnose a bug root cause, plan a structural refactor, pressure-test an existing proposal ("is this best?"), expand implementation details, or research external implementations. Do not use for direct small edits, coding, or reviewing implemented code.
 metadata:
-  version: '0.3.0'
+  version: '0.4.0'
 ---
 
 # Amo Design
@@ -72,6 +72,7 @@ For UI proposals, apply these decisions before selecting the layout:
 - Lead with the direct conclusion or answer in the user's language.
 - Do not invent speculative compatibility paths, fallback branches, or platform abstractions without codebase evidence or explicit user requirements.
 - Distinguish verified codebase/upstream facts from unverified assumptions; never promise unverified external capabilities.
+- When a design choice depends on unverified runtime behavior, compatibility, or performance and a cheap probe can distinguish approaches, run the smallest isolated experiment within the authorized scope before recommending one. State the decision it resolves and use the observed result; if the probe is unavailable, state the evidence gap. Leave product and preference choices to the user.
 - If later implementation reveals a materially better approach or a violated data assumption, pause and explain before switching.
 
 ## Output

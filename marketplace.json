@@ -8,7 +8,7 @@
     {
       "name": "amo-design",
       "description": "Use before coding to design a new feature, adjust existing behavior, diagnose a bug root cause, plan a structural refactor, pressure-test an existing proposal (\"is this best?\"), expand implementation details, or research external implementations. Do not use for direct small edits, coding, or reviewing implemented code.",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "category": "workflow",
       "source": "./skills/amo-design",
       "homepage": "https://github.com/lencamo/amo-skill"
@@ -24,7 +24,7 @@
     {
       "name": "amo-implement",
       "description": "Use when implementing an already defined proposal or bounded change and verifying the result, balancing code efficiency, concision, readability, and maintainability while keeping comments high-signal and frontend UI free of conversation or process notes. Do not use for open-ended solution design or standalone code review.",
-      "version": "0.13.0",
+      "version": "0.14.0",
       "category": "workflow",
       "source": "./skills/amo-implement",
       "homepage": "https://github.com/lencamo/amo-skill"
@@ -32,7 +32,7 @@
     {
       "name": "amo-review",
       "description": "Read-only functional correctness review and review-feedback verification. Use to check workspace changes, commits, or a feature branch for requirement gaps, logic bugs, and regressions, or to verify existing review comments (validity, consequence if unchanged, and whether action is needed now). Do not use for writing fixes or solution design.",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "category": "workflow",
       "source": "./skills/amo-review",
       "homepage": "https://github.com/lencamo/amo-skill"
@@ -40,7 +40,7 @@
     {
       "name": "amo-deliver",
       "description": "Coordinate lightweight or staged feature delivery, resume active branch work, or run final acceptance and closeout (risk-proportionate independent review, verified repairs, and release handoff). Do not use for standalone questions, pre-coding design only, or standalone read-only review without delivery closeout.",
-      "version": "0.20.0",
+      "version": "0.21.0",
       "category": "workflow",
       "source": "./skills/amo-deliver",
       "homepage": "https://github.com/lencamo/amo-skill"

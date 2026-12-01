@@ -2,7 +2,7 @@
 name: amo-implement
 description: Use when implementing an already defined proposal or bounded change and verifying the result, balancing code efficiency, concision, readability, and maintainability while keeping comments high-signal and frontend UI free of conversation or process notes. Do not use for open-ended solution design or standalone code review.
 metadata:
-  version: '0.13.0'
+  version: '0.14.0'
 ---
 
 # Amo Implement
@@ -31,6 +31,8 @@ Prefix complete stage or feature implementation summaries inline with `🔨 [amo
    - Display-only text, comments, or prose: inspect diff and replacement coverage; do not run full builds or test suites unless selectors/interpolation/contracts changed.
    - Layout or displayed-field adjustments: inspect the rendered page and bindings; add type/compile checks only as needed.
    - Logic or state changes: run focused one-shot checks covering changed behavior and key regressions, preserving real exit codes and failure logs. Honor mandatory project checks.
+   - For behavioral claims, target the key condition that makes the change correct and a realistic failure case that could disprove it. Use evidence from the affected behavior; passing type/build checks alone do not establish runtime correctness.
+   - For performance claims, compare equivalent work under comparable conditions and account for run-to-run variation before reporting an improvement.
 5. Hand off to `amo-deliver` when a completed feature or branch reaches closeout.
 
 ## Key Rules
