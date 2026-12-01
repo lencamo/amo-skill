@@ -2,7 +2,7 @@
 name: amo-implement
 description: Use when implementing an already defined proposal or bounded change and verifying the result, balancing code efficiency, concision, readability, and maintainability while keeping comments high-signal and frontend UI free of conversation or process notes. Do not use for open-ended solution design or standalone code review.
 metadata:
-  version: '0.14.0'
+  version: '0.15.0'
 ---
 
 # Amo Implement
@@ -57,7 +57,8 @@ Prefix complete stage or feature implementation summaries inline with `🔨 [amo
 ### Runtime UI Verification & Handoff
 
 - Verify UI changes against representative populated data (permitted real data or explicit local fixture, never judging layout from an empty state alone) using real pointer/keyboard interactions on the rendered entry.
-- When UI changes are ready for user inspection, include a brief handoff: reachable URL, shortest tab/filter path, what to inspect, one current screenshot when supported, and running service/browser status. Omit UI handoff for backend-only, Git, or doc tasks.
+- Before capturing UI handoff images, read [screenshot-framing.md](../amo-preview/references/screenshot-framing.md); keep captures comparable with the approved preview when available.
+- When UI changes are ready for user inspection, include a brief handoff: reachable URL, shortest tab/filter path, what to inspect, current screenshots covering the changed scope when supported, and running service/browser status. Omit UI handoff for backend-only, Git, or doc tasks.
 
 ## Output
 

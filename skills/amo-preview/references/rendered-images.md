@@ -20,7 +20,7 @@ Use this workflow when the user asks to see a proposed UI as images. Follow the 
 
 1. Identify the baseline screen, requested changes, and states to show. Retain a representative baseline capture at a comparable viewport; note the source/version sufficiently to reproduce it.
 2. Set and verify the effective viewport for each requested surface. Honor the product's actual responsive behavior rather than shrinking a desktop screenshot to imitate mobile.
-3. Wait for representative data, fonts, and layout to settle using observable readiness. Capture the intended state and inspect the saved image itself for text accuracy, alignment, overflow, occlusion, and missing changes.
+3. Wait for representative data, fonts, and layout to settle using observable readiness. Capture and inspect the intended state under [screenshot-framing.md](screenshot-framing.md), including text accuracy, alignment, overflow, occlusion, and missing changes.
 4. Compare affected and retained areas against the baseline. Use a full-screen view or a clearly identified detail crop with enough context to locate the change. Repair unexplained differences before delivery; report unavailable fidelity checks.
 
 ## Delivery and Revision

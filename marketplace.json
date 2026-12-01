@@ -16,7 +16,7 @@
     {
       "name": "amo-preview",
       "description": "Build or revise UI proposal previews as rendered effect images, clean or annotated interactive HTML, or both, reusing the product's existing interface language. Use across web, mobile, and admin interfaces before implementation, not for illustrations, production code, or UX audits.",
-      "version": "0.9.0",
+      "version": "0.10.0",
       "category": "workflow",
       "source": "./skills/amo-preview",
       "homepage": "https://github.com/lencamo/amo-skill"
@@ -24,7 +24,7 @@
     {
       "name": "amo-implement",
       "description": "Use when implementing an already defined proposal or bounded change and verifying the result, balancing code efficiency, concision, readability, and maintainability while keeping comments high-signal and frontend UI free of conversation or process notes. Do not use for open-ended solution design or standalone code review.",
-      "version": "0.14.0",
+      "version": "0.15.0",
       "category": "workflow",
       "source": "./skills/amo-implement",
       "homepage": "https://github.com/lencamo/amo-skill"
