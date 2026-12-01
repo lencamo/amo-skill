@@ -2,7 +2,7 @@
 name: amo-design
 description: Use before coding to design a new feature, adjust existing behavior, diagnose a bug root cause, plan a structural refactor, pressure-test an existing proposal ("is this best?"), expand implementation details, or research external implementations. Do not use for direct small edits, coding, or reviewing implemented code.
 metadata:
-  version: '0.2.0'
+  version: '0.3.0'
 ---
 
 # Amo Design
@@ -61,7 +61,8 @@ Pick only the path matching the user's request:
 
 For UI proposals, apply these decisions before selecting the layout:
 
-- Choose layout and information priority from user tasks; retaining a capability does not require showing every field or internal state in the main view.
+- For migrations or redesigns, map existing data, actions, permissions, and recovery paths to their proposed destinations. Base removals or reduced capability on the agreed scope, never on a lack of space in the new layout.
+- Choose layout and information priority from the primary user task and its entry → action → result → return path. Reuse visual language without imposing the source page's structure; retaining a capability does not require showing every field or internal state in the main view.
 - Avoid repeating information across fields, statuses, and controls. Organize actions around one task's outcome; do not turn optional input into a separate task.
 - Use ordinary optional fields when sufficient; justify switches, modes, or extra steps with a concrete interaction need.
 - Retain helper copy only when it supports a decision, prevents mistakes, or explains a constraint; remove text that merely narrates an obvious action.

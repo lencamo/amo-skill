@@ -17,7 +17,7 @@ Distinguish inspected product behavior from design references and proposed chang
 
 ## Change Scope and Fidelity
 
-- Before building, briefly identify retained elements and additions, adjustments, replacements, merges, or removals on each represented surface. Tie changes to the user's requirements or established proposal; keep this in working notes or an existing task record.
+- Before building, apply [UI Design Decisions](../../amo-design/SKILL.md#ui-design-decisions), then briefly identify retained elements and additions, adjustments, replacements, merges, or removals on each represented surface. Tie changes to the user's requirements or established proposal; keep this in working notes or an existing task record.
 - Preserve the inspected layout, navigation, content, controls, terminology, initial states, and shared business contexts outside those changes. Implement replacements, merges, and removals already supported by the requirements or proposal without asking again; resolve material business decisions or scope expansion before presenting them as settled.
 - For interactive HTML, use synthetic data covering the relevant existing contexts, such as platforms or account sources, as well as the new one. A reduced sample dataset must not narrow the represented screen's capabilities.
 
@@ -57,6 +57,8 @@ Honor the selected mode: present effect images directly; for HTML, provide the c
 
 For a revision, retain the same artifact entry where practical, preserve unaffected agreed behavior, and summarize the requested differences. Keep before/after screenshots tied to their actual artifact versions; clearly separate live-system captures from preview captures.
 
+For multi-round work, keep a concise record of the latest confirmed decisions and their artifact version in the existing task record, not a transcript or a separate checklist per revision. Consult it before changing the preview and check that accepted image changes reach the HTML. Pin the agreed reference version when design and implementation proceed in parallel.
+
 ## Verification
 
 For both images and HTML, review information, operations, and copy against [UI Design Decisions](../../amo-design/SKILL.md#ui-design-decisions) before delivery; resolve unnecessary elements within the agreed scope.
@@ -65,7 +67,7 @@ Compare each represented existing surface with its baseline at a comparable view
 
 For reused or adapted control families, compare the rendered structure, dimensions, text alignment, icon placement, spacing, and relevant states against the selected source. Check narrow-screen behavior where represented. Matching colors alone does not establish fidelity. Newly proposed controls and deliberate differences need a task-related reason; keep this comparison in working notes and summarize material gaps in the delivery.
 
-For interactive HTML, open the artifact at the agreed start and exercise the product navigation and entrances within scope. Check that the next step is discoverable, the final UI is visually assessable, and the key operation produces its expected local outcome. On annotated surfaces, verify mark purpose, shape, color, visibility, and unobstructed clicks. On clean surfaces, verify that the delivered file opens without annotations or preview-only chrome and retains the intended product controls and interactions.
+For interactive HTML, walk a representative entry → action → result → return path, checking discoverability, the expected local outcome, and preserved context on return. Exercise only the empty, failure, and long-content states affected by the change. On annotated surfaces, verify mark purpose, shape, color, visibility, and unobstructed clicks. On clean surfaces, verify that the delivered file opens without annotations or preview-only chrome and retains the intended product controls and interactions.
 
 For interactive HTML, check the rendered layout at the intended review size and exercise the applicable edited values, confirmation/cancellation branches, state propagation, provided marking controls, and return to the starting scenario. Check that the artifact's runtime is not sending business requests, form submissions, or navigation to production.
 

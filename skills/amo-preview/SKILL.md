@@ -2,7 +2,7 @@
 name: amo-preview
 description: Build or revise UI proposal previews as rendered effect images, clean or annotated interactive HTML, or both, reusing the product's existing interface language. Use across web, mobile, and admin interfaces before implementation, not for illustrations, production code, or UX audits.
 metadata:
-  version: '0.8.0'
+  version: '0.9.0'
 ---
 
 # Amo Preview
