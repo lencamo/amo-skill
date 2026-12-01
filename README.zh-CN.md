@@ -39,6 +39,7 @@
 
 ## 参考
 
+- [PStack](https://github.com/cursor/plugins/tree/main/pstack)
 - [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)
 - [tw93/Waza](https://github.com/tw93/Waza)
 - [antislop-code](https://github.com/miqdadbadjuber/anti-slop/blob/main/skills/antislop-code/SKILL.md)
