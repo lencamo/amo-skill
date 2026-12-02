@@ -2,7 +2,7 @@
 name: amo-deliver
 description: Coordinate lightweight or staged feature delivery, resume active branch work, or run final acceptance and closeout (risk-proportionate independent review, verified repairs, and release handoff). Do not use for standalone questions, pre-coding design only, or standalone read-only review without delivery closeout.
 metadata:
-  version: '0.22.0'
+  version: '0.23.1'
 ---
 
 # Amo Deliver
@@ -33,10 +33,9 @@ Select mode by behavioral risk, not file count (read [modules.md](references/mod
 
 ## Parallel-Branch Compatibility
 
-- Before final review at full branch closeout, compare the current delivery candidate with reviewed, closed-out, pushed revisions of other unmerged branches. Establish eligibility from existing delivery records, regardless of author. Alignment with the target branch alone is insufficient.
-- For overlapping changes, inspect diffs and shared contracts; trial integration as needed in a disposable isolated repository, cumulatively when the intended order is known. Leave source branches and worktrees untouched during the trial.
-- Choose the fixing branch by code ownership and impact. Apply independently resolvable fixes suited to the current branch and verify both standalone behavior and compatibility. Otherwise report the branch, location, reason, and proposed change; decisions or cross-branch integration follow existing authorization rules.
-- Summarize checked versions, coverage gaps, fixes, and outstanding ownership under verification and review. Reuse evidence while checked inputs remain unchanged.
+- Before final review, read [merge-conflict precheck](references/merge-conflict-precheck.md). Confirm the latest target and synchronize the development branch within authorization if behind; obtain the complete open-MR list through read-only API/MCP or logged-in pages, including drafts and approved-but-unmerged requests. Verify repository and pagination coverage; failed discovery is not zero MRs.
+- Inspect relevant MRs' actual diffs for physical and semantic conflicts regardless of author; same-file changes are not automatically conflicts. Trial-merge in isolation only when needed. Resolve mechanical conflicts within authorization while preserving both sides and verifying regressions; business tradeoffs, discarding others' changes or cross-owner updates require a decision rather than automatic edits to others' MRs.
+- Finish conflict repairs and relevant regression checks before final review. Before pushing, first submitting or resubmitting, reuse preflight evidence while the candidate, target and open-MR list are unchanged; otherwise recheck affected parts. If subsequent synchronization or conflict repairs change the reviewed candidate, revalidate and review the changed scope before pushing. Summarize the checked scope, conflicts and coverage gaps in delivery verification.
 
 ## Risk-Proportionate Review Threshold
 
