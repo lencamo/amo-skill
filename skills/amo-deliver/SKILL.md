@@ -2,7 +2,7 @@
 name: amo-deliver
 description: Coordinate lightweight or staged feature delivery, resume active branch work, or run final acceptance and closeout (risk-proportionate independent review, verified repairs, and release handoff). Do not use for standalone questions, pre-coding design only, or standalone read-only review without delivery closeout.
 metadata:
-  version: '0.23.1'
+  version: '0.23.2'
 ---
 
 # Amo Deliver
@@ -33,9 +33,9 @@ Select mode by behavioral risk, not file count (read [modules.md](references/mod
 
 ## Parallel-Branch Compatibility
 
-- Before final review, read [merge-conflict precheck](references/merge-conflict-precheck.md). Confirm the latest target and synchronize the development branch within authorization if behind; obtain the complete open-MR list through read-only API/MCP or logged-in pages, including drafts and approved-but-unmerged requests. Verify repository and pagination coverage; failed discovery is not zero MRs.
-- Inspect relevant MRs' actual diffs for physical and semantic conflicts regardless of author; same-file changes are not automatically conflicts. Trial-merge in isolation only when needed. Resolve mechanical conflicts within authorization while preserving both sides and verifying regressions; business tradeoffs, discarding others' changes or cross-owner updates require a decision rather than automatic edits to others' MRs.
-- Finish conflict repairs and relevant regression checks before final review. Before pushing, first submitting or resubmitting, reuse preflight evidence while the candidate, target and open-MR list are unchanged; otherwise recheck affected parts. If subsequent synchronization or conflict repairs change the reviewed candidate, revalidate and review the changed scope before pushing. Summarize the checked scope, conflicts and coverage gaps in delivery verification.
+- Before final review, follow [merge-conflict precheck](references/merge-conflict-precheck.md): update remote refs, synchronize a behind development branch within authorization, and check the latest target and related unmerged branches using diffs and task context regardless of author.
+- Inspect merge and shared-contract conflicts; trial-merge in isolation when needed. Resolve conflicts within scope while preserving both sides, run relevant regression checks, then perform final review. Escalate business tradeoffs and changes outside authorization.
+- If the reviewed candidate changes, revalidate and review the changed scope before pushing. Report checked branches/commits, conflict results and any remaining coverage gaps.
 
 ## Risk-Proportionate Review Threshold
 
