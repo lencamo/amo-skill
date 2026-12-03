@@ -24,7 +24,7 @@
     {
       "name": "amo-implement",
       "description": "Use when implementing an already defined proposal or bounded change and verifying the result, balancing code efficiency, concision, readability, and maintainability while keeping comments high-signal and frontend UI free of conversation or process notes. Do not use for open-ended solution design or standalone code review.",
-      "version": "0.17.1",
+      "version": "0.18.0",
       "category": "workflow",
       "source": "./skills/amo-implement",
       "homepage": "https://github.com/lencamo/amo-skill"
@@ -40,7 +40,7 @@
     {
       "name": "amo-deliver",
       "description": "Coordinate lightweight or staged feature delivery, resume active branch work, or run final acceptance and closeout (risk-proportionate independent review, verified repairs, and release handoff). Do not use for standalone questions, pre-coding design only, or standalone read-only review without delivery closeout.",
-      "version": "0.23.2",
+      "version": "0.24.0",
       "category": "workflow",
       "source": "./skills/amo-deliver",
       "homepage": "https://github.com/lencamo/amo-skill"
