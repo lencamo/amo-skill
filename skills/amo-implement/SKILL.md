@@ -2,7 +2,7 @@
 name: amo-implement
 description: Use when implementing an already defined proposal or bounded change and verifying the result, balancing code efficiency, concision, readability, and maintainability while keeping comments high-signal and frontend UI free of conversation or process notes. Do not use for open-ended solution design or standalone code review.
 metadata:
-  version: '0.18.0'
+  version: '0.19.0'
 ---
 
 # Amo Implement
@@ -29,6 +29,7 @@ Prefix complete stage or feature implementation summaries inline with `🔨 [amo
 2. Implement only the changes required by the scope. For an approved UI proposal, pin its version and agreed layout, control hierarchy, defaults, and interactions; map changed surfaces to reference locations, component configurations, and verification evidence in the existing task record, at a detail level proportionate to scope. Identify necessary real-data/API differences rather than silently redesigning it.
 3. Self-check requirement completion, preserved behavior, scope discipline, and code hygiene in the diff; fix task-introduced issues immediately without scheduling a separate review for basic requirement completion. When a UI mismatch is found, check other in-scope uses of the same pattern across affected views and platforms.
 4. Select verification proportionate to behavioral impact:
+   - Before memory-intensive CLI tests, type checks or builds, follow [resource-aware execution](references/resource-aware-execution.md).
    - Display-only text, comments, or prose: inspect diff and replacement coverage; do not run full builds or test suites unless selectors/interpolation/contracts changed.
    - Layout or displayed-field adjustments: inspect the rendered page and bindings; add type/compile checks only as needed.
    - Logic or state changes: run focused one-shot checks covering changed behavior and key regressions, preserving real exit codes and failure logs. Honor mandatory project checks.
