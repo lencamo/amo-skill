@@ -2,7 +2,7 @@
 name: amo-deliver
 description: Coordinate lightweight or staged feature delivery, resume active branch work, or run final acceptance and closeout (risk-proportionate independent review, verified repairs, and release handoff). Do not use for standalone questions, pre-coding design only, or standalone read-only review without delivery closeout.
 metadata:
-  version: '0.25.0'
+  version: '0.25.1'
 ---
 
 # Amo Deliver
@@ -52,7 +52,7 @@ Avoid rubber-stamp overhead on tiny tweaks while protecting real risk boundaries
 ### Feedback & Repair Convergence
 
 1. Evaluate returned findings in the coordinating session using `amo-review` Mode B (Feedback Verification): retain unmet requirements and confirmed `Critical`/`High`/`Medium` defects; silently drop false positives and non-blocking `Low` nits without writing a rejection appendix.
-2. Repair confirmed defects via `amo-implement` with focused regression checks. Report intermediate repair rounds in **two plain sentences** (what changed + actual self-test result)—never emit full closeout blocks mid-round.
+2. Repair confirmed defects via `amo-implement` with focused regression checks. Report intermediate repair rounds in **two plain sentences** covering only this round's fixes and regression verification—never emit full closeout blocks mid-round.
 3. Close bounded repairs with implementer regression verification unless the repair itself alters critical protections or complex state transitions. If a second round hits the same underlying issue, stop patching, state the premise shared by the failed fixes, and have the implementer check an observation that would differ if that premise were false. Revise the diagnosis from the result before another repair; if the check is unavailable, surface the evidence gap rather than retrying the same premise.
 
 ## Authorization & Closeout Rules
@@ -63,7 +63,7 @@ Avoid rubber-stamp overhead on tiny tweaks while protecting real risk boundaries
 
 ## Output
 
-Match the user's language. Answer follow-ups directly. Emit the compact closeout summary **once** when the branch is ready for user acceptance/push, without duplicating change descriptions across multiple fields:
+Match the user's language. Answer follow-ups directly. Keep change and verification summaries (`Changes & scope`, `Verification & review`, and intermediate repair sentences) outcome-focused in plain business language—omit file names, paths, code/table/field identifiers, commit SHAs, CLI commands, and Markdown links unless the user asks for technical references; when asked only to rewrite or shorten a summary, answer directly from known context without rerunning checks or touching the repo. Emit the compact closeout summary **once** when the branch is ready for user acceptance/push, without duplicating change descriptions across multiple fields:
 
 ```text
 📦 [amo-deliver] <Branch name & one-sentence delivery verdict>
