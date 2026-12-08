@@ -40,7 +40,7 @@
     {
       "name": "amo-deliver",
       "description": "Coordinate lightweight or staged feature delivery, resume active branch work, or run final acceptance and closeout (risk-proportionate independent review, verified repairs, and release handoff). Do not use for standalone questions, pre-coding design only, or standalone read-only review without delivery closeout.",
-      "version": "0.25.1",
+      "version": "0.26.0",
       "category": "workflow",
       "source": "./skills/amo-deliver",
       "homepage": "https://github.com/lencamo/amo-skill"

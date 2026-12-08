@@ -2,7 +2,7 @@
 name: amo-deliver
 description: Coordinate lightweight or staged feature delivery, resume active branch work, or run final acceptance and closeout (risk-proportionate independent review, verified repairs, and release handoff). Do not use for standalone questions, pre-coding design only, or standalone read-only review without delivery closeout.
 metadata:
-  version: '0.25.1'
+  version: '0.26.0'
 ---
 
 # Amo Deliver
@@ -36,8 +36,8 @@ For heavy verification, reuse the installed `amo-implement`'s resource-aware exe
 ## Parallel-Branch Compatibility
 
 - Before final review, follow [merge-conflict precheck](references/merge-conflict-precheck.md): update remote refs, synchronize a behind development branch within authorization, and check the latest target and related unmerged branches using diffs and task context regardless of author.
-- Inspect merge and shared-contract conflicts; trial-merge in isolation when needed. Resolve conflicts within scope while preserving both sides, run relevant regression checks, then perform final review. Escalate business tradeoffs and changes outside authorization.
-- If the reviewed candidate changes, revalidate and review the changed scope before pushing. Report checked branches/commits, conflict results and any remaining coverage gaps.
+- Inspect conflicts and affected automatic merges, including shared-contract compatibility; trial-merge in isolation when needed. Preserve both sides' valid changes and run relevant regressions. Escalate business tradeoffs and changes outside authorization.
+- For sync/conflict-only work on an already-reviewed branch, close with main-session targeted review when integration preserves established behavior and protections; otherwise apply the risk thresholds below to the affected scope. Reuse valid review/test evidence. Report conflict results, verification gaps, and authorized push status.
 
 ## Risk-Proportionate Review Threshold
 
