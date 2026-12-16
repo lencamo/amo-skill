@@ -11,7 +11,7 @@ Read this when delegating independent review through Orca workers or CLI review 
   - **Claude Code on third-party Anthropic-compatible models (e.g. `glm-*`, `qwen-*`, `deepseek-*` in Claude settings or active model ID)**: when the `ocr` CLI and `open-code-review-delegate` skill are available, prefer single-threaded `/open-code-review-delegate` (`--from <base-sha> --to <target-sha>` or workspace mode) in **strictly read-only mode (skip Step 7 code edits)** to avoid multi-subagent concurrency rate limits while enforcing 100% file-by-file checklist coverage; if `ocr` is unavailable, fall back to `amo-review` Mode A.
   - **Direct `amo-review` fallback**: if a CLI review executor does not fit the explicit commit/workspace selection (e.g. non-contiguous commits), have the fresh worker apply `amo-review` Mode A directly without spawning another nested reviewer.
 - Preserve explicit commit selections and included workspace changes rather than silently substituting another scope.
-- Require the worker and any review subprocess to remain strictly read-only—no file edits, test suites, or builds. Once findings return, evaluate them in the coordinating session using `amo-review` Mode B (Feedback Verification) without repeating the full review or writing a second long report.
+- Require the worker and any review subprocess to remain strictly read-only—no file edits, test suites, or builds. Once findings return, evaluate them in the lead implementation session using `amo-review` Mode B (Feedback Verification) without repeating the full review or writing a second long report.
 
 ## Completion and Cleanup
 

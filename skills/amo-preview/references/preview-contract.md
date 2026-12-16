@@ -17,7 +17,7 @@ Distinguish inspected product behavior from design references and proposed chang
 
 ## Change Scope and Fidelity
 
-- Before building, apply [UI Design Decisions](../../amo-design/SKILL.md#ui-design-decisions), then briefly identify retained elements and additions, adjustments, replacements, merges, or removals on each represented surface. Tie changes to the user's requirements or established proposal; keep this in working notes or an existing task record.
+- Before building, locate the installed `amo-design` skill and read its “UI Design Decisions” rules, then briefly identify retained elements and additions, adjustments, replacements, merges, or removals on each represented surface. Tie changes to the user's requirements or established proposal; keep this in working notes or an existing task record.
 - Preserve the inspected layout, navigation, content, controls, terminology, initial states, and shared business contexts outside those changes. Implement replacements, merges, and removals already supported by the requirements or proposal without asking again; resolve material business decisions or scope expansion before presenting them as settled.
 - For interactive HTML, use synthetic data covering the relevant existing contexts, such as platforms or account sources, as well as the new one. A reduced sample dataset must not narrow the represented screen's capabilities.
 
@@ -61,7 +61,7 @@ For multi-round work, keep a concise record of the latest confirmed decisions an
 
 ## Verification
 
-For both images and HTML, review information, operations, and copy against [UI Design Decisions](../../amo-design/SKILL.md#ui-design-decisions) before delivery; resolve unnecessary elements within the agreed scope.
+For both images and HTML, review information, operations, and copy against the installed `amo-design` skill's “UI Design Decisions” rules before delivery; resolve unnecessary elements within the agreed scope.
 
 Compare each represented existing surface with its baseline at a comparable viewport and state. Reconcile omissions, moves, renames, replacements, merges, and state changes with the scoped changes, including content revealed by scrolling or expansion where relevant. Correct unexplained differences; a working new interaction path does not establish fidelity. If the baseline cannot be inspected, report fidelity as unverified.
 

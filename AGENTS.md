@@ -45,6 +45,7 @@ Rules:
 - Keep the main instructions short and move details into `references/` when appropriate.
 - If execution depends on a reference file, `SKILL.md` should explicitly say to read it first.
 - Give shared rules one authoritative home according to responsibility; reference them from other skills or supporting files, adding only stage-specific checks.
+- Resolve other skills by name and their resources from the discovered location. Keep runtime relative paths inside each skill; repository documentation may link across skills.
 - Keep executable skill behavior in `SKILL.md`. Chinese docs under `docs/SKILL.zh-CN.md` are for readers and should faithfully translate the corresponding `SKILL.md` without becoming a second source of truth.
 
 ## Wording Rules
@@ -67,7 +68,7 @@ Rules:
 3. Do not rewrite existing skills only to force template consistency. Exception: shared contract wording (markers, skeleton sentence) stays uniform across skills.
 4. Keep trigger conditions and output expectations stable.
 5. Generalize demonstrated problems into reusable decision criteria. Keep project-specific solutions in project guidance; preserve valid exceptions instead of turning one example into a blanket rule.
-6. Validate affected skills, local links/anchors, and bilingual parity. When local installation sync is in scope, sync after validation and verify content parity.
+6. Validate affected skills, links/anchors, standalone-package references and bilingual parity. When local installation sync is authorized, validate first, then sync and verify parity.
 
 ## Versioning
 

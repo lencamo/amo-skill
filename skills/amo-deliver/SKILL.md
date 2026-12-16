@@ -2,7 +2,7 @@
 name: amo-deliver
 description: Coordinate lightweight or staged feature delivery, resume active branch work, or run final acceptance and closeout (risk-proportionate independent review, verified repairs, and release handoff). Do not use for standalone questions, pre-coding design only, or standalone read-only review without delivery closeout.
 metadata:
-  version: '0.27.0'
+  version: '0.28.2'
 ---
 
 # Amo Deliver
@@ -25,6 +25,12 @@ Prefix final branch closeout or major stage transition summaries inline with `�
 
 ## Delivery Mode & Coordination
 
+### Orca Workspace Coordination (Opt-in)
+
+When the user/project enables main-workspace coordination with task-worktree execution, read [workspace coordination](references/workspace-coordination.md) before dispatch, continuation or cleanup.
+
+### Delivery Paths
+
 Select mode by behavioral risk, not file count (read [modules.md](references/modules.md) only when coordinating multi-stage work):
 
 - **Lightweight**: requirements and boundary are clear; combine scope check → `amo-implement` & focused verification → risk-based review below → closeout.
@@ -37,7 +43,7 @@ For heavy verification, reuse the installed `amo-implement`'s resource-aware exe
 
 - Before final review, follow [merge-conflict precheck](references/merge-conflict-precheck.md): update remote refs, synchronize a behind development branch within authorization, and check the latest target and related unmerged branches using diffs and task context regardless of author.
 - Inspect conflicts and affected automatic merges, including shared-contract compatibility; trial-merge in isolation when needed. Preserve both sides' valid changes and run relevant regressions. Escalate business tradeoffs and changes outside authorization.
-- For sync/conflict-only work on an already-reviewed branch, close with main-session targeted review when integration preserves established behavior and protections; otherwise apply the risk thresholds below to the affected scope. Reuse valid review/test evidence. Report conflict results, verification gaps, and authorized push status.
+- For sync/conflict-only work on an already-reviewed branch, close with lead-implementation-session targeted review when integration preserves established behavior and protections; otherwise apply the risk thresholds below to the affected scope. Reuse valid review/test evidence. Report conflict results, verification gaps, and authorized push status.
 
 ## Risk-Proportionate Review Threshold
 
@@ -46,18 +52,18 @@ Avoid rubber-stamp overhead on tiny tweaks while protecting real risk boundaries
 | Change Profile | Review Path |
 | :--- | :--- |
 | Display text, comments, docs, or pure presentation/CSS changes without event/selector/contract impact | Reuse `amo-implement` self-checks and page inspection; no independent review needed. |
-| **Small follow-up tweak on an already-reviewed branch** (`< 30` changed lines, clear local boundary, no storage-write/migration/concurrency/auth/money/shared-contract impact, covered by focused test or live UI check) | Main session performs targeted `amo-review` check + regression verification directly; **do not** spawn another independent reviewer session. |
+| **Small follow-up tweak on an already-reviewed branch** (`< 30` changed lines, clear local boundary, no storage-write/migration/concurrency/auth/money/shared-contract impact, covered by focused test or live UI check) | Lead implementation session performs targeted `amo-review` check + regression verification directly; **do not** spawn another independent reviewer session. |
 | **First closeout of a feature branch**, bounded new logic, or any change touching storage writes/cleanup, migrations, concurrency, permissions, money, or cross-module contracts | Delegate **one** fresh read-only independent reviewer applying `amo-review` or a model-matched CLI review executor (`Codex /review`, native `Claude /code-review`, or read-only `/open-code-review-delegate` on third-party models; read [review-runtime.md](references/review-runtime.md) first). |
 
 ### Feedback & Repair Convergence
 
-1. Evaluate returned findings in the coordinating session using `amo-review` Mode B (Feedback Verification): retain unmet requirements and confirmed `Critical`/`High`/`Medium` defects; silently drop false positives and non-blocking `Low` nits without writing a rejection appendix.
+1. Evaluate returned findings in the lead implementation session using `amo-review` Mode B (Feedback Verification): retain unmet requirements and confirmed `Critical`/`High`/`Medium` defects; silently drop false positives and non-blocking `Low` nits without writing a rejection appendix.
 2. Repair confirmed defects via `amo-implement` with focused regression checks. Report intermediate repair rounds in **two plain sentences** covering only this round's fixes and regression verification—never emit full closeout blocks mid-round.
 3. Close bounded repairs with implementer regression verification unless the repair itself alters critical protections or complex state transitions. If a second round hits the same underlying issue, stop patching, state the premise shared by the failed fixes, and have the implementer check an observation that would differ if that premise were false. Revise the diagnosis from the result before another repair; if the check is unavailable, surface the evidence gap rather than retrying the same premise.
 
 ## Authorization & Closeout Rules
 
-- For UI closeout, require the evidence in [Runtime UI Verification & Handoff](../amo-implement/SKILL.md#runtime-ui-verification--handoff). The coordinator must reconcile changed-surface coverage with the actual images and approved reference, including delegated work; resolve unexplained differences before claiming readiness, and disclose unverified areas. Worker reports and functional review verdicts do not replace this check. Reuse current evidence rather than adding a separate review session or recapturing unchanged states.
+- For UI closeout, read the installed `amo-implement` skill's “Runtime UI Verification & Handoff” rules and require that evidence. The coordinator must reconcile changed-surface coverage with the actual images and approved reference, including delegated work; resolve unexplained differences before claiming readiness, and disclose unverified areas. Worker reports and functional review verdicts do not replace this check. Reuse current evidence rather than adding a separate review session or recapturing unchanged states.
 - Separate agent verification, user acceptance, `git commit`, `git push`, merge, and deployment; each state-changing Git/server action requires explicit authorization under project rules.
 - Ensure target environments for data-dependent views have verified background sync or seed readiness before recommending release merge.
 

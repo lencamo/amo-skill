@@ -30,7 +30,9 @@ You describe the requirement
 
 The agent selects skills as needed; users do not need to invoke each one, and simple tasks combine stages without unnecessary ceremony. Conversational follow-ups and small adjustments answer directly; structured summaries are reserved for complete proposals, reviews, and branch closeouts.
 
-During delivery, `amo-deliver` selects review depth by risk: pure presentation changes reuse self-checks and page verification; small `<30`-line bounded follow-up tweaks on an already-reviewed branch close via targeted main-session verification; initial branch closeouts and changes touching storage writes, migrations, concurrency, permissions, money, or shared contracts use one fresh read-only `amo-review` session. Commit, push, merge, and deployment each follow explicit authorization.
+During delivery, `amo-deliver` selects review depth by risk: pure presentation changes reuse self-checks and page verification; small `<30`-line bounded follow-up tweaks on an already-reviewed branch close via targeted lead-implementation-session verification; initial branch closeouts and changes touching storage writes, migrations, concurrency, permissions, money, or shared contracts use one fresh read-only `amo-review` session. Commit, push, merge, and deployment each follow explicit authorization.
+
+When the user/project enables [Orca workspace coordination](skills/amo-deliver/SKILL.md#orca-workspace-coordination-opt-in), the persistent main workspace discusses and dispatches work, while task-worktree execution sessions implement, verify and return results. Follow-ups reuse the task assignment; cleanup checks received results and durable recovery records. Other environments retain the workflow above without an Orca dependency.
 
 Workbench use is opt-in and continues only for that design task. Images, standalone HTML and new tasks in the same project keep their lightweight workflow. Implementation reads approved version files directly.
 
