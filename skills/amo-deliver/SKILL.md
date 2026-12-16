@@ -2,7 +2,7 @@
 name: amo-deliver
 description: Coordinate lightweight or staged feature delivery, resume active branch work, or run final acceptance and closeout (risk-proportionate independent review, verified repairs, and release handoff). Do not use for standalone questions, pre-coding design only, or standalone read-only review without delivery closeout.
 metadata:
-  version: '0.26.0'
+  version: '0.27.0'
 ---
 
 # Amo Deliver
