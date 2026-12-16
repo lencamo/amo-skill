@@ -85,10 +85,9 @@ async function readJsonBody(req) {
  */
 function injectPrototypeBridge(html) {
   const bridge = `<script>(function(){if(window.__amoWorkbenchBridged)return;window.__amoWorkbenchBridged=true;var origOpen=window.open;window.open=function(url){try{var u=new URL(url,location.href);if(u.hash){parent.postMessage({type:"amo-prototype-route",hash:u.hash},"*");return null;}}catch(e){}return origOpen?origOpen.apply(window,arguments):null;};})();</script>`;
-  if (/<head[^>]*>/i.test(html)) {
-    return html.replace(/<head[^>]*>/i, (match) => `${match}${bridge}`);
-  }
-  return bridge + html;
+  // 仅检查文档开头，避免匹配脚本模板里的 <header> 或 <head>。保留 doctype 以维持标准模式。
+  const prefix = /^(?:\s|<!--[\s\S]*?-->|<!doctype\s[^>]*>|<html(?:\s[^>]*)?>)*(?:<head(?:\s[^>]*)?>)?/i;
+  return html.replace(prefix, match => match + bridge);
 }
 
 export function createWorkbenchServer({ orcaClient } = {}) {

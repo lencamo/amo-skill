@@ -2,7 +2,7 @@
 name: amo-preview
 description: Build or revise UI proposal previews as rendered effect images, clean or annotated interactive HTML, or both, reusing the product's existing interface language. Use across web, mobile, and admin interfaces before implementation, not for illustrations, production code, or UX audits.
 metadata:
-  version: '0.11.0'
+  version: '0.12.0'
 ---
 
 # Amo Preview
@@ -27,6 +27,12 @@ Make a discussed UI change visually assessable in the requested format, using th
 | Effect images or static-only preview | Rendered screenshots of the proposed UI; no interactive HTML delivery required |
 | Clickable preview, or UI preview with no specified format | Interactive HTML in the selected presentation, with representative screenshots |
 | Both | Interactive HTML and screenshots captured from that same preview and state |
+
+## Optional workbench
+
+Keep previews standalone by default, including large redesigns and interactive HTML. Use `amo-workbench` only when the user explicitly chooses it for this design task or the same task has an active choice in the conversation or its own task record. A project name, installed skill, open tab or existing prototype alone never opts in. Respect one-off requests and opt-outs. Without a match, skip workbench discovery, registration and startup.
+
+For an opted-in task, read the installed `amo-workbench` skill before editing. Let it identify the task, inspect the base revision and manage versions. Build and verify one prototype under the normal preview contract. Register the first build or publish the changed build once, then verify and link the exact workbench version. Reuse its snapshots as version backups. Viewing, comparing or requesting only an image of an existing state creates no revision. If the tool is unavailable, preserve the standalone output and disclose the missing workbench step.
 
 ## HTML Presentation
 

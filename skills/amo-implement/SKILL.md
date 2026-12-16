@@ -2,7 +2,7 @@
 name: amo-implement
 description: Use when implementing an already defined proposal or bounded change and verifying the result, balancing code efficiency, concision, readability, and maintainability while keeping comments high-signal and frontend UI free of conversation or process notes. Do not use for open-ended solution design or standalone code review.
 metadata:
-  version: '0.20.0'
+  version: '0.21.0'
 ---
 
 # Amo Implement
@@ -28,6 +28,7 @@ Prefix complete stage or feature implementation summaries inline with `🔨 [amo
    - Before editing a new Git-backed task, read [branch overlap scan](references/branch-overlap-scan.md): confirm the latest target branch and run this skill's `scripts/scan_active_branches.py` with `--days 7 --base <actual-target-ref>`. Reuse a current kickoff result; the scan is an overlap warning, not proof of merge compatibility.
    - Before changing queries, data processing, page requests, concurrency, initialization, or caching, read and apply [performance impact checks](references/performance-impact-checks.md) through verification, even when the task skips design.
 2. Implement only the changes required by the scope. For an approved UI proposal, pin its version and agreed layout, control hierarchy, defaults, and interactions; map changed surfaces to reference locations, component configurations, and verification evidence in the existing task record, at a detail level proportionate to scope. Identify necessary real-data/API differences rather than silently redesigning it.
+   - When the user or this task's approval record specifies a workbench design, read the pinned files directly. Match task ID, surface, page, state and version. For whole-version approval use `confirmed/<vN>/confirmed.json`, its sibling HTML and design snapshot. For page approval use the recorded page and hash in `versions/<vN>/index.html` and scope changes to approved pages. Never substitute a newer draft or treat the live source directory as frozen. Resolve missing or conflicting evidence before implementing the affected UI. Compare the running result against that same reference. Ordinary edits require no workbench service or installation.
 3. Self-check requirement completion, preserved behavior, scope discipline, and code hygiene in the diff; fix task-introduced issues immediately without scheduling a separate review for basic requirement completion. When a UI mismatch is found, check other in-scope uses of the same pattern across affected views and platforms.
 4. Select verification proportionate to behavioral impact:
    - Before memory-intensive CLI tests, type checks or builds, follow [resource-aware execution](references/resource-aware-execution.md).

@@ -10,6 +10,7 @@
 | :--- | :--- |
 | [`amo-design`](skills/amo-design/docs/SKILL.zh-CN.md) | 编码前功能与行为设计、异常根因诊断、结构与职责重构、方案复核压测、实施细节拆解及外部实现调研 |
 | [`amo-preview`](skills/amo-preview/docs/SKILL.zh-CN.md) | 复用已检查产品的外观，制作渲染效果图、纯净或带标注的交互 HTML，或两者结合的界面方案预览 |
+| [`amo-workbench`](skills/amo-workbench/docs/SKILL.zh-CN.md) | 按用户选择管理本地交互原型、版本对比、标注与定稿交接 |
 | [`amo-implement`](skills/amo-implement/docs/SKILL.zh-CN.md) | 按明确范围实施并验证，兼顾代码效率、精炼度、可读性与可维护性 |
 | [`amo-review`](skills/amo-review/docs/SKILL.zh-CN.md) | 纯只读的按风险静态功能正确性审查与审查意见核验 |
 | [`amo-deliver`](skills/amo-deliver/docs/SKILL.zh-CN.md) | 协调轻量或分阶段交付、按风险安排独立审查、修复定向复核与收尾交接 |
@@ -30,6 +31,8 @@
 这条主线由 Agent 按需选择技能，不要求用户逐个调用；简单任务自动合并阶段，日常追问与局部调整直接作答，结构化摘要仅用于完整方案、独立审查和最终分支收尾。
 
 交付中由 `amo-deliver` 按实际风险决定审查深度：纯展示改动复用实施自检与页面验证；已审分支后续 `<30` 行的有界低风险微调由主会话定向核验闭环；分支首次交付收尾，或涉及持久化写入、结构迁移、并发、权限、资金及共享契约的改动，委派一个独立只读会话执行 `amo-review`。commit、push、合并与部署分别遵守明确授权。
+
+工作台默认关闭。用户明确指定后，仅在该设计任务内延续。普通效果图、独立 HTML、同项目新任务沿用轻量流程。按已确认版本实施时直接读取对应文件。
 
 路由规则见 [RESOLVER](skills/RESOLVER.zh-CN.md)。
 

@@ -10,6 +10,7 @@ Amo skills for engineering work: design, preview, implementation, review, delive
 | :--- | :--- |
 | [`amo-design`](skills/amo-design/SKILL.md) | Pre-coding feature or behavior design, bug root-cause diagnosis, structural refactoring, proposal pressure-testing, implementation breakdown, and external research |
 | [`amo-preview`](skills/amo-preview/SKILL.md) | Preview UI changes as rendered effect images, clean or annotated interactive HTML, or both, reusing the inspected product appearance |
+| [`amo-workbench`](skills/amo-workbench/SKILL.md) | Manage local interactive prototypes, version comparisons, annotations and approved handoffs on request |
 | [`amo-implement`](skills/amo-implement/SKILL.md) | Implement defined changes and verify results, balancing code efficiency, concision, readability, and maintainability |
 | [`amo-review`](skills/amo-review/SKILL.md) | Read-only risk-proportionate static correctness review and review-feedback verification |
 | [`amo-deliver`](skills/amo-deliver/SKILL.md) | Coordinate lightweight or staged delivery, risk-gated independent review, focused repair rechecks, and closeout |
@@ -30,6 +31,8 @@ You describe the requirement
 The agent selects skills as needed; users do not need to invoke each one, and simple tasks combine stages without unnecessary ceremony. Conversational follow-ups and small adjustments answer directly; structured summaries are reserved for complete proposals, reviews, and branch closeouts.
 
 During delivery, `amo-deliver` selects review depth by risk: pure presentation changes reuse self-checks and page verification; small `<30`-line bounded follow-up tweaks on an already-reviewed branch close via targeted main-session verification; initial branch closeouts and changes touching storage writes, migrations, concurrency, permissions, money, or shared contracts use one fresh read-only `amo-review` session. Commit, push, merge, and deployment each follow explicit authorization.
+
+Workbench use is opt-in and continues only for that design task. Images, standalone HTML and new tasks in the same project keep their lightweight workflow. Implementation reads approved version files directly.
 
 See [RESOLVER](skills/RESOLVER.md) for routing rules.
 

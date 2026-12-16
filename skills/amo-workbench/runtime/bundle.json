@@ -1,9 +1,9 @@
 {
-  "version": "0.4.0",
+  "version": "0.4.1",
   "hashes": {
-    "package.json": "573f4600fb27e4026c8dcf8724e797a2e8f4704f860b7ccd97dafdddc8c9a7e7",
+    "package.json": "b78e9557e836e736a754ca6fdf3702bc6eb59a9f4b82c98ed3791404dac33c62",
     "bin/amo-workbench.mjs": "4756aed196e1b45e39c56ab67ab8aea123dff7464c249301b8b37357b30ebd02",
-    "server/index.mjs": "2b2e233fef38237c866d66ffe3dd0f41b39e8cffe7437911328cf9f81291f363",
+    "server/index.mjs": "a9d02b8698d111d36d8955bd633f484b975d8bf71f015203638f07c652279238",
     "server/local.mjs": "dd30ea0798b42be64ce36a4f953713a69eefdf6ccad885cdd25e6970f007b0fe",
     "server/store.mjs": "e6949d9c42362e923bc2bea9c54c0d9d6ca9d01852b052db55df421e5fd6d240",
     "server/orca.mjs": "4374c76b2a907c9bcede1b69d3735ed18c66bb7cb565359d0cd0596276c519a9",
