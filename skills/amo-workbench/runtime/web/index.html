@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>amo · 预览工作台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true">
+    <defs>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="13" rx="2"/><path d="M8 21h8m-4-5v5"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4m-3 14h2"/></symbol>
+      <symbol id="i-panels" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></symbol>
+      <symbol id="i-cursor" viewBox="0 0 24 24"><path d="m4 3 7 18 3-7 7-3Z"/></symbol>
+      <symbol id="i-comment" viewBox="0 0 24 24"><path d="M21 11a8 8 0 0 1-8 8H7l-5 3V11a9 9 0 0 1 19 0Z"/><path d="M7 10h10M7 14h6"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v6l4 2"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4M8 16l-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2 1 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2Z"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+      <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10V6a2 2 0 0 0-4 0v8l-1.6-1.6a1.8 1.8 0 0 0-2.6 2.5l4.4 5.2A5 5 0 0 0 10 22h3a6 6 0 0 0 6-6v-5a2 2 0 0 0-1-1.7Z"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="workbench">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon"><svg><use href="#i-grid"/></svg></span>
+        <b>amo</b>
+        <span class="brand-sub">预览工作台</span>
+      </div>
+      <div class="breadcrumb">
+        <span id="crumb-project">项目</span>
+        <svg><use href="#i-chev"/></svg>
+        <strong id="crumb-task">加载中…</strong>
+      </div>
+      <div class="top-actions">
+        <button class="button" id="open-design-doc" title="查看当前任务的 DESIGN.md 视觉规范">
+          <svg><use href="#i-doc"/></svg>
+          <span>设计规范</span>
+          <i class="status-dot" id="design-doc-dot"></i>
+        </button>
+        <button class="button" id="copy-context-btn" title="复制当前任务、页面与原型路径，方便粘贴到对话中">
+          <svg><use href="#i-copy"/></svg>复制上下文
+        </button>
+        <button class="button" id="compare"><svg><use href="#i-panels"/></svg>版本对比</button>
+        <button class="button" id="history"><svg><use href="#i-history"/></svg>版本记录</button>
+        <button class="button subtle" id="toggle-drawer" title="展开或收起辅助批注侧栏">
+          <svg><use href="#i-comment"/></svg>辅助批注
+          <span class="mini-badge" id="drawer-note-badge" hidden>0</span>
+        </button>
+        <button class="button primary" id="confirm">确认这一版<svg><use href="#i-check"/></svg></button>
+      </div>
+    </header>
+
+    <aside class="sidebar">
+      <button class="project-select" id="task-switcher" title="切换任务或查看目录信息">
+        <span class="project-logo"><svg><use href="#i-folder"/></svg></span>
+        <span class="project-select-text">
+          <b id="sidebar-title">加载中…</b>
+          <small id="sidebar-subtitle">页面与交互设计</small>
+        </span>
+        <svg class="down"><use href="#i-down"/></svg>
+      </button>
+
+      <div class="section-label">
+        页面<span id="page-count">0</span>
+        <button class="icon-button" id="toggle-page-search" aria-label="查找页面"><svg><use href="#i-search"/></svg></button>
+      </div>
+      <div class="page-search" id="page-search" hidden>
+        <input id="page-search-input" placeholder="查找页面名称" aria-label="查找页面名称">
+      </div>
+
+      <nav class="page-tree" id="page-tree"></nav>
+
+      <div class="sidebar-bottom">
+        <div class="reference-title"><svg><use href="#i-check"/></svg>已确认版本</div>
+        <button class="reference-card" id="open-reference">
+          <div><b>暂无</b><span></span></div>
+          <small>尚未确认定稿</small>
+        </button>
+        <div class="connection" id="connection-status">
+          <i></i>
+          <span class="conn-label">本地服务</span>
+          <span class="conn-state">连接中</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="preview-toolbar">
+        <div class="mode-switch" id="tool-switch">
+          <button data-mode="browse" class="selected" title="画布模式 (V/H)：拖拽与滚轮自由漫游，点击画板选中，双击聚焦"><svg><use href="#i-hand"/></svg>画布</button>
+          <button data-mode="annotate" title="点选标注 (C)：点击任意长画板元素添加局部标注"><svg><use href="#i-comment"/></svg>标注</button>
+        </div>
+        <div class="tool-divider" id="device-switch-divider"></div>
+        <div class="device-switch" id="device-switch">
+          <button class="selected" data-surface="desktop"><svg><use href="#i-monitor"/></svg>电脑</button>
+          <button data-surface="mobile"><svg><use href="#i-phone"/></svg>手机</button>
+        </div>
+        <div class="tool-divider"></div>
+        <div class="zoom-controls" aria-label="画布缩放控制">
+          <button class="icon-button" id="zoom-out" title="缩小画布 (⌘/Ctrl -)" aria-label="缩小画布"><svg><use href="#i-minus"/></svg></button>
+          <button class="zoom-readout" id="zoom-reset" title="点击重置为 100% (⌘/Ctrl 0)">100%</button>
+          <button class="icon-button" id="zoom-in" title="放大画布 (⌘/Ctrl +)" aria-label="放大画布"><svg><use href="#i-plus"/></svg></button>
+          <button class="zoom-pill" id="zoom-focus" title="聚焦当前选中画板 (⌘/Ctrl 2)"><svg><use href="#i-focus"/></svg>聚焦当前</button>
+          <button class="zoom-pill" id="zoom-fit-all" title="缩放查看全部画板 (⌘/Ctrl 1)"><svg><use href="#i-grid"/></svg>总览全部<em id="overview-count">0</em></button>
+          <button class="zoom-pill fold-toggle active" id="toggle-fold-line" title="显示或隐藏首屏高度参考虚线">首屏线 812</button>
+        </div>
+        <div class="tool-divider"></div>
+        <button class="proto-launch-btn" id="open-proto-player" title="以标准设备视口打开完整可交互预览 (P)">
+          <svg><use href="#i-play"/></svg>交互预览
+        </button>
+        <div class="toolbar-right">
+          <button class="zoom-pill return-draft-pill" id="return-draft" hidden>返回当前草稿</button>
+          <span id="viewport-label">1440 × 900</span>
+          <button class="icon-button" id="reload-frame" aria-label="刷新预览" title="重新加载画布预览"><svg><use href="#i-refresh"/></svg></button>
+          <button class="icon-button" id="fullscreen" aria-label="全屏预览" title="全屏预览"><svg><use href="#i-expand"/></svg></button>
+        </div>
+      </div>
+
+      <div class="canvas" id="canvas">
+        <div class="canvas-world" id="canvas-world"></div>
+        <div class="canvas-pan-shield" id="canvas-pan-shield" hidden></div>
+        <div class="canvas-caption" id="canvas-caption">
+          <svg><use href="#i-hand"/></svg>
+          <span id="mode-caption">设计画布模式 · 拖拽/滚轮自由漫游 · ⌘/Ctrl + 滚轮缩放 · 点顶部「交互预览」体验完整跳转</span>
+        </div>
+      </div>
+
+      <footer class="main-status">
+        <span id="status-left"><i></i>所有版本、方案与标注均保存在本地任务目录</span>
+        <span id="status-right"></span>
+      </footer>
+    </main>
+
+    <aside class="inspector" id="inspector" hidden>
+      <div class="inspector-tabs">
+        <button class="tab-btn active" data-tab="annotations">
+          <svg><use href="#i-comment"/></svg>局部标注
+          <span class="count-badge" id="note-count">0</span>
+        </button>
+        <button class="tab-btn" data-tab="discuss">
+          <svg><use href="#i-spark"/></svg>会话桥接
+          <span class="count-badge" id="round-count">0</span>
+        </button>
+        <div class="inspector-head-right">
+          <button class="orca-pill compact" id="orca-picker-btn" title="可选绑定 Orca 会话">
+            <i class="dot" id="orca-dot"></i>
+            <span id="orca-session-label">未绑定</span>
+          </button>
+          <button class="icon-button" id="close-drawer" title="收起侧栏" aria-label="收起侧栏">×</button>
+        </div>
+      </div>
+
+      <!-- Tab 1: 方案讨论（可选会话桥接） -->
+      <section class="inspector-pane" id="pane-discuss" hidden>
+        <div class="round-toolbar" id="round-toolbar">
+          <select id="round-select" aria-label="切换讨论轮次"></select>
+          <button class="small-button" id="new-round-btn" title="开启新一轮修改讨论">＋ 新一轮</button>
+          <button class="icon-button" id="sync-round-btn" title="同步 Orca 最新回复" aria-label="同步回复"><svg><use href="#i-refresh"/></svg></button>
+        </div>
+
+        <div class="discussion-body" id="discussion-body"></div>
+
+        <!-- 两种底部区自动切换：新建轮次输入区 vs 当前轮次追问/确认区 -->
+        <div class="discuss-footer" id="discuss-footer">
+          <!-- 新轮次输入态 -->
+          <div id="composer-new-round">
+            <div class="composer-box">
+              <div class="composer-head">
+                <b id="page-note-label">整页 / 布局调整想法</b>
+                <button class="link-btn" id="quick-pick-btn" type="button">＋ 点选局部元素</button>
+              </div>
+              <textarea id="page-note-input" placeholder="直接描述整页布局、模块结构或交互痛点（无需先点元素）；也可以先点选局部标注一并附带…"></textarea>
+              <div class="attached-strip" id="attached-strip"></div>
+            </div>
+            <div class="action-row">
+              <button class="button primary flex-1" id="btn-ask-proposal">
+                <span>发给 AI，先出修改方案</span>
+                <svg><use href="#i-arrow"/></svg>
+              </button>
+              <button class="button subtle" id="btn-direct-apply" title="适用于明确无歧义的小改动，跳过方案确认直接改原型">直接改</button>
+            </div>
+          </div>
+
+          <!-- 已有轮次的追问与拍板态 -->
+          <div id="composer-active-round" hidden>
+            <div class="composer-box compact">
+              <textarea id="followup-input" placeholder="对当前方案有调整意见或追问？直接输入并发送，确认无误再点下方生成新版…"></textarea>
+            </div>
+            <div class="action-row">
+              <button class="button" id="btn-send-followup">追问 / 调方案</button>
+              <button class="button primary flex-1" id="btn-approve-apply">
+                <span>认可方案，生成新版</span>
+                <svg><use href="#i-check"/></svg>
+              </button>
+            </div>
+            <div class="round-aux-row">
+              <button class="link-btn" id="btn-copy-fallback" type="button"><svg><use href="#i-copy"/></svg>复制本轮指令</button>
+              <button class="link-btn" id="btn-start-fresh-round" type="button">开启新一轮讨论</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: 局部标注管理 -->
+      <section class="inspector-pane" id="pane-annotations">
+        <div class="comment-filter">
+          <button class="active" data-filter="pending">待处理 <span id="filter-pending-count">0</span></button>
+          <button data-filter="resolved">已解决 <span id="filter-resolved-count">0</span></button>
+          <button class="scope-toggle" id="toggle-all-pages" title="切换仅看当前页或全部页面">当前页</button>
+        </div>
+        <div class="thread-list" id="thread-list"></div>
+        <div class="feedback-compose" id="feedback-compose">
+          <div class="compose-target">
+            <svg><use href="#i-comment"/></svg>
+            <b id="compose-title">点选页面元素添加局部标注</b>
+          </div>
+          <textarea id="comment-input" aria-label="局部标注内容" placeholder="先在左侧开启「点选标注」并点击画面元素，再写下说明…"></textarea>
+          <div class="compose-foot">
+            <span id="compose-hint">标注将自动附带到下一轮方案讨论</span>
+            <button id="add-note" class="small-button">添加标注</button>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <div class="proto-player" id="proto-player" hidden role="dialog" aria-modal="true" aria-label="交互预览">
+    <header class="proto-bar">
+      <div class="proto-bar-left">
+        <span class="proto-badge"><svg><use href="#i-play"/></svg>交互预览</span>
+        <b id="proto-task-title">预览任务</b>
+        <span class="proto-page-label" id="proto-page-label"></span>
+        <span class="proto-size-label" id="proto-size-label">375 × 812</span>
+      </div>
+      <div class="proto-bar-right">
+        <div class="proto-surface-switch" id="proto-surface-switch" role="group" aria-label="交互预览端形态切换"></div>
+        <button class="proto-bar-btn" id="proto-go-home" type="button">从首页开始</button>
+        <button class="proto-bar-btn" id="proto-reset" type="button">重置状态</button>
+        <button class="proto-close-btn" id="proto-close" type="button">退出交互 (Esc)</button>
+      </div>
+    </header>
+    <div class="proto-stage" id="proto-stage">
+      <div class="proto-bezel" id="proto-bezel">
+        <div class="proto-shell" id="proto-shell">
+          <iframe id="proto-iframe" title="交互预览视口"></iframe>
+          <div class="proto-chrome-mount" id="proto-chrome-mount"></div>
+        </div>
+      </div>
+      <div class="proto-hint" id="proto-hint">固定设备视口 · 可直接滚轮滑动、切换底部 Tab、点击进入任意二级页 · 按 Esc 返回长画板</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <dialog id="workbench-dialog" aria-labelledby="dialog-title"></dialog>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

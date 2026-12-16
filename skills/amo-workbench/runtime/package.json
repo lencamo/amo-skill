@@ -1,0 +1,16 @@
+{
+  "name": "amo-workbench",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Local multi-screen UI preview, DESIGN.md inspection, and version confirmation workbench",
+  "bin": {
+    "amo-workbench": "./bin/amo-workbench.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "pack:skill": "node scripts/pack-skill.mjs",
+    "start": "node ./bin/amo-workbench.mjs start",
+    "test": "node --test ./tests/*.test.mjs"
+  }
+}

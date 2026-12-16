@@ -1,0 +1,14 @@
+{
+  "version": "0.4.0",
+  "hashes": {
+    "package.json": "573f4600fb27e4026c8dcf8724e797a2e8f4704f860b7ccd97dafdddc8c9a7e7",
+    "bin/amo-workbench.mjs": "4756aed196e1b45e39c56ab67ab8aea123dff7464c249301b8b37357b30ebd02",
+    "server/index.mjs": "2b2e233fef38237c866d66ffe3dd0f41b39e8cffe7437911328cf9f81291f363",
+    "server/local.mjs": "dd30ea0798b42be64ce36a4f953713a69eefdf6ccad885cdd25e6970f007b0fe",
+    "server/store.mjs": "e6949d9c42362e923bc2bea9c54c0d9d6ca9d01852b052db55df421e5fd6d240",
+    "server/orca.mjs": "4374c76b2a907c9bcede1b69d3735ed18c66bb7cb565359d0cd0596276c519a9",
+    "web/app.js": "86888536c481655ccd420209cd3ed49f83b957df3a02533f9e643543b06a7336",
+    "web/index.html": "ebf004cdae922fe22bded1683ceac7b13e23e24fec6c773b301375a8478a425d",
+    "web/styles.css": "66d6b14e6d982cfe80b9742d9bdb6bf6ea0b8bbfd1dda1f19e6e247e9f1e0dec"
+  }
+}
