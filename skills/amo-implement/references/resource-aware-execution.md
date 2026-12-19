@@ -1,54 +1,48 @@
 # Resource-aware execution
 
-Read this before starting memory-intensive verification commands or adding parallel heavy commands. Lightweight reads, edits and Git inspection do not need a resource check. Existing user/project limits and required checks remain authoritative.
-
-## Prepare once
-
-Use `amo-implement`'s actual installation directory from the skill catalog or an explicitly supplied path as `<implement-dir>`; resolve its resources relative to that directory. If the location or helper is unavailable, retain the existing workflow. Run in the workload's execution environment with Python 3.9+; do not install a Python runtime merely for this enhancement.
-
-```text
-python3 <implement-dir>/scripts/resource_guard.py status
-```
-
-If dependencies are unavailable and installation/network permissions allow it, have the coordinating agent attempt `prepare` once per session:
-
-```text
-python3 <implement-dir>/scripts/resource_guard.py prepare
-```
-
-This prepares `psutil` and `filelock` from the bundled requirements in a user-owned virtual environment, with a 45-second total deadline and no retries or source builds. It leaves global Python and business-project dependencies unchanged. On Windows, use the available Python launcher instead of assuming `python3` exists. If preparation fails, do not retry or ask the user to install dependencies just to continue the task; retain the existing workflow.
-
-## Execute
-
-Use `run` for CLI test suites, type checks and builds. Supply the original command and arguments after `--`; the helper does not invoke a shell or change worker flags.
+Run memory-intensive CLI tests, type checks and builds through the executor in the workload's environment. Resolve `<implement-dir>` from the discovered `amo-implement` location and pass the original command after `--`:
 
 ```text
 python3 <implement-dir>/scripts/resource_guard.py run -- <original-command> <arguments>
 ```
 
-When a conservative whole-command peak estimate is known from project configuration or previous measurements, provide `--memory-mib <MiB>`. Include all workers and child processes in that estimate; it is a reservation, not an enforced memory limit. Unknown task costs are admitted one at a time while detection works. Independent commands with known budgets may overlap when memory and the CPU-based job cap permit. `--max-jobs 1` preserves a serial requirement; set supported test-worker flags in the original command separately. Do not infer that independent processes imply independent tests or data stores.
+Keep the original execution handle while queued or running. The executor owns admission, FIFO waiting and recovery; do not add model-chosen preflight thresholds, heap/worker limits or bypass requests. Preserve project execution limits and command independence. Do not generalize a task-specific exception into a shared rule.
 
-Admission emits one JSON event on stderr with `event: amo_resource`:
+Read `event: amo_resource` JSON on stderr alongside command output:
 
-| Status | Required response |
+| Status | Action |
 | --- | --- |
-| `admitted` | The command executes once; retain its output and actual exit status. |
-| `unknown` | Detection/coordination is unavailable; the original command executes once without added concurrency limits. Preserve existing user/project execution rules. Do not report resource sufficiency. |
-| `deferred` | The command did not start. Continue independent work or retry after an existing job finishes; report any required verification still outstanding. |
+| `queued` | Keep waiting on the same handle; only pending commands can be admitted automatically. |
+| `admitted` | The reservation is held and the command starts once. |
+| `completed` | Retain the command output and `exit_code`; failures are not retried. |
+| `resource_exhausted` | The resource deadline expired; `executed: false` means the command did not run. Report required verification still outstanding. |
+| `resource_error` | Detection or coordination could not recover; retain the reason and execution state. |
+| `cancelled` | The owner withdrew its queue entry/reservation and stopped its owned running processes. |
 
-The default does not wait. Optional `--wait-seconds` allows at most 30 seconds before returning `deferred`; do not build an unlimited polling/retry loop around it. Exit 75 accompanies deferral, but a command can itself return 75: distinguish them using the admission event, never the exit code alone. Do not repeat an executed command after a failure by treating it as a probe failure. A probe has a three-second subprocess timeout; an unavailable coordinator also falls back to the existing execution strategy.
+`run` waits up to 600 seconds by default and rechecks about every two seconds. `--wait-seconds <seconds>` changes the finite resource wait, including `0` for one immediate attempt. The deadline does not limit command runtime. Resource terminal failures return 75; a command can also return 75, so distinguish them by events and `executed`, never by exit code alone. Do not wrap this in retry loops or replay commands with an executed or uncertain result. Cancel through the original execution handle, including during waiting.
 
-For GUI/browser tools that cannot run through this CLI, inspect `status` before adding a memory-heavy session and coordinate it explicitly with the main agent. Those sessions are not registered as managed jobs. Leave unrelated applications and keep-open development services alone.
+## Budgets and recovery
 
-## Signals and coordination
+- Use `--memory-mib <MiB>` only when an existing whole-command estimate is available; include every worker and child process. It is a reservation, not a heap limit. Otherwise omit it: the executor runs an unknown-cost task alone, samples its process-tree RSS peak and learns a budget with 25% plus 128 MiB margin after a successful, sufficiently sampled completion. Failed, interrupted or incomplete samples do not establish a reliable budget.
+- History is local to the machine, project/command, related executables and key configuration signature. Configuration or tool changes invalidate previous estimates, including while queued. Only hashes and resource measurements are retained, not plaintext arguments, credentials or the environment; history is bounded to 128 entries. Sampling can miss short-lived peaks and is not an OOM guarantee.
+- Native system pressure is primary: macOS kernel pressure, Linux PSI and Windows low-memory notification. Available memory below 256 MiB also pauses admission. Normal pressure with sufficient whole-command budget permits independent commands to overlap; stable high pressure permits one heavy command. Linux `full avg10` of 1%/10% indicates high/critical pressure.
+- Admission accounts for unused reservations and a system buffer of 2% of total memory, bounded to 256 MiB–1 GiB. The default job cap is half the logical CPUs, at least one; respect the strictest active cap, including an existing `--max-jobs 1` requirement. The executor does not modify argv, environment, heap or test-worker settings.
+- Critical pressure pauses new commands. After recovery, require ten seconds of continuous valid stable samples, then admit one task; a successful completion under normal pressure restores regular concurrency. High pressure also requires ten stable seconds and need not become normal. Jitter or a sample gap resets stabilization. Missing enhancement signals retain valid baseline metrics with serial admission; missing signals cannot clear known native critical pressure. Unusable memory data never admits work.
 
-- `psutil` supplies cross-platform available memory. Native enhancement uses macOS kernel pressure, Linux memory PSI, or Windows low-memory notification. Missing native signals are reported separately and do not invalidate usable baseline memory information.
-- Defaults classify available memory below the greater of 256 MiB or 2% as critical, and below 1 GiB or 8% as high. Native pressure can raise the level. Linux `full avg10` of 1%/10% raises it to high/critical. These are conservative admission heuristics, not equivalent OS pressure measurements.
-- Non-normal pressure defers new heavy commands. Normal pressure alone is insufficient: admission also checks reservations, a reserve of the greater of 1 GiB or 10%, and a default job cap of half the logical CPU count (minimum one). A memory estimate is needed for concurrent commands.
-- A local file lock makes checking and reservation atomic across cooperating worktrees/clients for the same user. Process creation times distinguish reused PIDs; dead owners are removed. The strictest active job cap is respected. Child RSS only estimates how much reserved memory is already reflected in available memory; this is not an OOM guarantee or a system-wide scheduler.
-- State and dependencies live under `~/.cache/amo/resources`, independent of repositories and skill installation paths. All local participants must share the same location; `AMO_RESOURCE_HOME` overrides it for isolated validation. Do not sync this directory between machines. Coordination does not span different users, machines or containers.
-- Common cgroup v2 memory limits reduce the Linux baseline; an identified Docker environment without readable limits reports unknown. Other container layouts require environment-specific verification; never substitute host capacity for a known workload limit.
+## Local coordination and setup
 
-Cancel through the command's execution handle. Normal cancellation forwards termination only to its owned process group/tree and releases its reservation; hard-killed coordinators can leave orphan children, so verify those through the existing execution runtime before starting more work. Helper failures must not replace the command's exit status, skip required checks, or claim successful verification.
+The file lock atomically manages FIFO queue entries and reservations across cooperating clients/worktrees of the same user. No global lock is held while waiting or running commands. PID creation times identify dead/reused owners; cleanup never launches abandoned work. Normal cancellation affects only the owned process group/tree. Hard-killed owners can leave orphan children: verify those through the existing execution runtime before adding work. GUI/browser sessions outside this CLI remain outside its registry; preserve unrelated applications and keep-open services.
 
-Upstream references: [psutil memory](https://psutil.readthedocs.io/stable/#psutil.virtual_memory), [filelock timeouts](https://py-filelock.readthedocs.io/en/stable/how-to.html), [Apple kernel pressure](https://github.com/apple-oss-distributions/xnu/blob/main/doc/vm/memorystatus_notify.md), [Linux PSI](https://docs.kernel.org/accounting/psi.html), [Windows low-memory notification](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-creatememoryresourcenotification).
+State and dependencies live in `~/.cache/amo/resources`; do not sync this directory across devices. `AMO_RESOURCE_HOME` selects an isolated validation directory. Coordination does not span users, machines or containers. Linux cgroup v2 limits constrain both total and available memory; unreadable known container limits cannot be replaced with host capacity. Probes have a three-second timeout; transient coordination failures get finite retries and then fail without executing the command.
+
+Lightweight reads, edits and Git inspection do not need admission. Use Python 3.9+ (the available Python launcher on Windows). `status` is an optional lightweight observation, not an extra model approval step:
+
+```text
+python3 <implement-dir>/scripts/resource_guard.py status
+```
+
+If dependencies are missing and existing installation/network authorization permits, attempt `prepare` once per session. It prepares bundled `psutil`/`filelock` in a user-owned virtual environment within 45 seconds, without source builds or changes to global Python/project dependencies. Do not retry installation or ask for manual setup/bypass; report an unavailable runtime or failed verification accurately.
+
+```text
+python3 <implement-dir>/scripts/resource_guard.py prepare
+```

@@ -16,5 +16,5 @@ Read this when delegating independent review through Orca workers or CLI review 
 ## Completion and Cleanup
 
 - Follow the runtime's completion protocol, ending the coordinator turn when waiting on an async Orca worker. Wait for actual findings before reporting review completion; return verified results directly without asking the user to copy terminal output.
-- On cancellation or resource pressure, stop the assigned worker and owned subprocesses through the runtime's cancellation protocol and confirm exit before claiming they stopped. Preserve unrelated sessions, user takeovers, keep-open terminals, and active development/acceptance services.
+- On cancellation, stop the assigned worker and owned subprocesses through the runtime's cancellation protocol and confirm exit before claiming they stopped. Preserve unrelated sessions, user takeovers, keep-open terminals, and active development/acceptance services.
 - Release proven dedicated Orca terminals cleanly once findings are collected; keep terminal release, temporary-worktree cleanup, and log retention separate. A release failure does not invalidate completed findings or warrant re-running the review.

@@ -2,7 +2,7 @@
 name: amo-deliver
 description: Coordinate lightweight or staged feature delivery, resume active branch work, or run final acceptance and closeout (risk-proportionate independent review, verified repairs, and release handoff). Do not use for standalone questions, pre-coding design only, or standalone read-only review without delivery closeout.
 metadata:
-  version: '0.28.2'
+  version: '0.29.0'
 ---
 
 # Amo Deliver
@@ -37,7 +37,7 @@ Select mode by behavioral risk, not file count (read [modules.md](references/mod
 - **Staged**: connected multi-module business flows, schema/data cutovers, critical auth/money protections, or unresolved UI/product checkpoints; track only active stages in the project's designated task record without creating parallel status docs.
 - **Push-only**: when the user only asks to push an already-verified branch with no new invalidating edits, confirm branch/remote/commits and push within authorization immediately—never restart review or test suites.
 
-For heavy verification, reuse the installed `amo-implement`'s resource-aware execution rules; if unavailable, retain the existing execution strategy.
+For heavy verification, discover `amo-implement` and follow its resource-aware executor reference, retaining the execution handle through automatic waiting and recovery.
 
 ## Parallel-Branch Compatibility
 
