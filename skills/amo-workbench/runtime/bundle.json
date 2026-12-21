@@ -1,12 +1,14 @@
 {
-  "version": "0.4.1",
+  "version": "0.6.0",
   "hashes": {
-    "package.json": "b78e9557e836e736a754ca6fdf3702bc6eb59a9f4b82c98ed3791404dac33c62",
-    "bin/amo-workbench.mjs": "4756aed196e1b45e39c56ab67ab8aea123dff7464c249301b8b37357b30ebd02",
-    "server/index.mjs": "a9d02b8698d111d36d8955bd633f484b975d8bf71f015203638f07c652279238",
+    "package.json": "7f9c36c1b37ccf4f40785237d75e5b81ed76d20a4f3fa207ccd01e99043c0cc8",
+    "bin/amo-workbench.mjs": "66e83dd896628b033ca947d94c0e8b0bf9d14c33e4c986bb7d54f9bd8c3232d6",
+    "server/index.mjs": "09857896d922fbe1b1a2f9ec481602972a22ec8ea0a839d082315f9c57f48993",
     "server/local.mjs": "dd30ea0798b42be64ce36a4f953713a69eefdf6ccad885cdd25e6970f007b0fe",
-    "server/store.mjs": "e6949d9c42362e923bc2bea9c54c0d9d6ca9d01852b052db55df421e5fd6d240",
-    "server/orca.mjs": "4374c76b2a907c9bcede1b69d3735ed18c66bb7cb565359d0cd0596276c519a9",
+    "server/store.mjs": "acf56de208313721d8783800bc29a58bfe6d6ae0b7dac840a417dd4d214697ba",
+    "server/orca.mjs": "88e976b07b404be905d2f8a1b28722b7b0e7dd1033aa61e85e467a3c37a36424",
+    "server/design-flow.mjs": "b1c1dcea10618293fd292f88de9d9703b4245c871397afa599ad8bfd744330b2",
+    "server/design-review.mjs": "91384e149365261774206a81f7d99f6c3cf3a40666d269c7d70398d3f81aa0d0",
     "web/app.js": "86888536c481655ccd420209cd3ed49f83b957df3a02533f9e643543b06a7336",
     "web/index.html": "ebf004cdae922fe22bded1683ceac7b13e23e24fec6c773b301375a8478a425d",
     "web/styles.css": "66d6b14e6d982cfe80b9742d9bdb6bf6ea0b8bbfd1dda1f19e6e247e9f1e0dec"

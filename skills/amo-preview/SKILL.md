@@ -1,13 +1,13 @@
 ---
 name: amo-preview
-description: Build or revise UI proposal previews as rendered effect images, clean or annotated interactive HTML, or both, reusing the product's existing interface language. Use across web, mobile, and admin interfaces before implementation, not for illustrations, production code, or UX audits.
+description: Build or revise UI proposal previews as rendered effect images, clean or annotated interactive HTML, or both, reusing the product's existing interface language by default. Use across web, mobile, and admin interfaces before implementation, not for illustrations, production code, or UX audits.
 metadata:
-  version: '0.12.2'
+  version: '0.13.1'
 ---
 
 # Amo Preview
 
-Make a discussed UI change visually assessable in the requested format, using the product's existing interface language. Interactive previews also demonstrate how to reach and operate the change.
+Make a discussed UI change visually assessable in the requested format, using the product's existing interface language by default. Interactive previews also demonstrate how to reach and operate the change.
 
 ## Use When
 
@@ -30,9 +30,7 @@ Make a discussed UI change visually assessable in the requested format, using th
 
 ## Optional workbench
 
-Keep previews standalone by default, including large redesigns and interactive HTML. Use `amo-workbench` only when the user explicitly chooses it for this design task or the same task has an active choice in the conversation or its own task record. A project name, installed skill, open tab or existing prototype alone never opts in. Respect one-off requests and opt-outs. Without a match, skip workbench discovery, registration and startup.
-
-For an opted-in task, read the installed `amo-workbench` skill before editing. Let it identify the task, inspect the base revision and manage versions. Build and verify one prototype under the normal preview contract. Register the first build or publish the changed build once, then verify and link the exact workbench version. Reuse its snapshots as version backups. Viewing, comparing or requesting only an image of an existing state creates no revision. If the tool is unavailable, preserve the standalone output and disclose the missing workbench step.
+Default to standalone previews. Only for an explicit workbench request or continuation of the same opted-in task, read `amo-workbench` before editing. Follow its rules for task selection, exploration, registration and handoff. Deliver the verified version link or preserve the standalone artifact and identify any unavailable workbench step.
 
 ## HTML Presentation
 
@@ -50,10 +48,10 @@ Do not generate separate clean and annotated deliverables unless requested. Foll
 
 1. Read the discussed approach, settled decisions, project instructions, applicable project UI skills, and any existing preview. Select the delivery mode and, for HTML, the presentation; read [preview-contract.md](references/preview-contract.md). Read [screenshot-framing.md](references/screenshot-framing.md) for delivered screenshots; for effect images, also read [rendered-images.md](references/rendered-images.md).
 2. Inspect the relevant running interface under the correct project and identity using available browser, device, or runtime tools. Use design files and code as supporting evidence. If inspection is unavailable, report the gap and use supplied references only as permitted by the task and project rules; do not claim an uninspected style match.
-3. Establish the per-surface changes and target states under the contract's fidelity rules; for HTML, retain the product navigation and entry paths relevant to the proposal. Resolve material business uncertainty with the user. For revisions involving layout, structure, or open-ended design adjustments, present a concrete change plan (affected areas, expected outcome, and tradeoffs) and wait for user approval before editing the preview; apply directly only for unambiguous minor tweaks or when the user asks to apply immediately.
-4. Build or update the requested preview. For localized image-only previews, prefer temporary DOM/CSS changes in a dedicated page of the existing interface. Use isolated local HTML for new surfaces, connected flows, or changes that cannot be reliably represented in that page; once an interactive HTML preview exists, update its source and rebuild the same entry instead of maintaining a separate image-only branch. Follow the interactive contract when HTML is a deliverable.
+3. Establish the per-surface changes and target states under the contract's fidelity rules; for HTML, retain the product navigation and entry paths relevant to the proposal. Resolve material business uncertainty with the user. For revisions involving layout, structure, or open-ended design adjustments, present a concrete change plan (affected areas, expected outcome, and tradeoffs) and wait for user approval before editing the main preview; apply directly only for unambiguous minor tweaks or when the user asks to apply immediately.
+4. Build or update the requested preview. For localized image-only previews, prefer temporary DOM/CSS changes in a dedicated page of the existing interface. Use isolated local HTML for new surfaces, connected flows, or changes that cannot be reliably represented in that page; for revisions of the main interactive preview, rebuild its existing entry. Follow the interactive contract when HTML is a deliverable.
 5. Compare the rendered result with its baseline at the intended viewports and states. Inspect the actual image files; for interactive HTML, also exercise the represented navigation, relevant states, and applicable review/reset controls. Verify the selected presentation and record unavailable checks as gaps.
-6. Present the images or clickable entry with a short viewing/operation guide. Keep interactive revisions on one stable preview entry with retained source and versioned backups, and capture accompanying screenshots from that same built version.
+6. Present the images or clickable entry with a short viewing/operation guide. Capture screenshots from the delivered build.
 
 ## Key Rules
 

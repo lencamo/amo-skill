@@ -12,7 +12,7 @@ Use inline markers only on complete standalone deliverables; omit markers and bo
 | :---- | :----- | :--------- |
 | `amo-design` | `🧩 [amo-design]` | Pre-coding feature/change design, bug root-cause diagnosis, boundary refactors, proposal pressure-testing ("is this best?"), implementation detail expansion, and external research |
 | `amo-preview` | `🖼️ [amo-preview]` | Rendered UI effect images, clean or annotated interactive HTML, or both |
-| `amo-workbench` | `🗂️ [amo-workbench]` | Manage local interactive prototypes, version comparisons, annotations and approved handoffs on request |
+| `amo-workbench` | `🗂️ [amo-workbench]` | Explore mini program and H5 designs, track decisions, review states and manage local prototype versions and approvals on request |
 | `amo-implement` | `🔨 [amo-implement]` | Implementing settled proposals or bounded edits with stateful/UI verification |
 | `amo-review` | `🔍 [amo-review]` | Read-only risk-proportionate functional review and review-feedback verification |
 | `amo-deliver` | `📦 [amo-deliver]` | Lightweight/staged delivery coordination, risk-gated independent closeout review, repair convergence, and release handoff |

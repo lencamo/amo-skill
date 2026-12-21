@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   assertRevision,
+  taskRevision,
   assertNoConflictFiles,
   listRegisteredTasks,
   loadTaskState,
@@ -147,14 +148,15 @@ export function createWorkbenchServer({ orcaClient } = {}) {
         ? readRes.text
         : 'AI 已在 Orca 会话中回复（点击「同步会话回复」可刷新全文）。';
 
-      const alreadyApplied = refreshedRound.status === 'applied';
+      const alreadyApplied = !!refreshedRound.resultVersionId;
       const isExecution = action === 'approve' || action === 'direct_apply';
 
       refreshedRound.orca.lastSyncedAt = nowIso();
       refreshedRound.orca.error = '';
 
       if (!alreadyApplied) {
-        refreshedRound.status = isExecution ? 'applied' : 'proposed';
+        refreshedRound.status = 'proposed';
+        if (isExecution) refreshedRound.orca.error = '未检测到本轮新版本，请核对执行结果';
       }
 
       refreshedRound.messages.push({
@@ -169,7 +171,7 @@ export function createWorkbenchServer({ orcaClient } = {}) {
     })().catch(async (error) => {
       try {
         const failedRound = await readRound(taskDir, roundId);
-        failedRound.status = 'error';
+        if (!failedRound.resultVersionId) failedRound.status = 'error';
         failedRound.orca.error = error.message || '同步 Orca 回复异常';
         await saveRound(taskDir, failedRound);
         broadcast(taskId, 'round_updated', { roundId, status: 'error' });
@@ -311,7 +313,7 @@ export function createWorkbenchServer({ orcaClient } = {}) {
           return sendJson(res, 400, { ok: false, error: `不支持的交互动作：${action}` });
         }
 
-        const state = await loadTaskState(taskId);
+        const state = await loadTaskState(taskId, { includeFlow: true });
         const { taskDir, manifest, annotations } = state;
         const sessionId = String(body.orcaSessionId || state.orcaSessionId || '').trim();
         const page = body.page || manifest.pages[0]?.id || 'index';
@@ -388,30 +390,21 @@ export function createWorkbenchServer({ orcaClient } = {}) {
           createdAt: nowIso()
         });
 
-        const promptText = orca.buildRoundPrompt({
-          action,
-          task: manifest,
-          taskDir,
-          round,
-          followUpText,
-          pageLabel
-        });
         const marker = `[amo-workbench:${manifest.id}:${round.id}:${action}]`;
-
-        round.orca.error = '';
-
-        // 如果未绑定 Orca 会话或显式要求离线兜底，则只落盘并返回可复制提示词
-        if (!sessionId || body.offlineOnly) {
-          round.status = action === 'approve' || action === 'direct_apply' ? 'applying' : 'thinking';
-          round.orca.error = sessionId ? '' : '当前未绑定 Orca 会话，已落盘到本地文件，可复制下方指令发给任意 Agent。';
+        const offline = !sessionId || body.offlineOnly;
+        round.status = action === 'approve' || action === 'direct_apply' ? 'applying' : 'thinking';
+        round.orca.error = sessionId ? '' : '当前未绑定 Orca 会话，可复制指令发送。';
+        const persistPrompt = async () => {
           await saveRound(taskDir, round);
           broadcast(taskId, 'round_updated', { roundId: round.id, status: round.status });
-          return sendJson(res, 200, {
-            ok: true,
-            dispatched: false,
-            fallbackPrompt: promptText,
-            round
+          return orca.buildRoundPrompt({
+            action, task: manifest, taskDir, round, followUpText, pageLabel,
+            revision: taskRevision(state, round)
           });
+        };
+        const promptText = await persistPrompt();
+        if (offline) {
+          return sendJson(res, 200, { ok: true, dispatched: false, fallbackPrompt: promptText, round });
         }
 
         const sendRes = await orca.sendToOrcaSession(sessionId, promptText);
@@ -425,20 +418,10 @@ export function createWorkbenchServer({ orcaClient } = {}) {
             text: `直连发送失败：${round.orca.error}（已保存到本地文件，可点击复制兜底发送）`,
             createdAt: nowIso()
           });
-          await saveRound(taskDir, round);
-          broadcast(taskId, 'round_updated', { roundId: round.id, status: round.status });
           return sendJson(res, 200, {
-            ok: true,
-            dispatched: false,
-            error: round.orca.error,
-            fallbackPrompt: promptText,
-            round
+            ok: true, dispatched: false, error: round.orca.error, fallbackPrompt: await persistPrompt(), round
           });
         }
-
-        round.status = action === 'approve' || action === 'direct_apply' ? 'applying' : 'thinking';
-        await saveRound(taskDir, round);
-        broadcast(taskId, 'round_updated', { roundId: round.id, status: round.status });
 
         if (sendRes.requestId) {
           trackOrcaTurn({
@@ -502,14 +485,16 @@ export function createWorkbenchServer({ orcaClient } = {}) {
       // 发布新版本 / 基于历史版本新建草稿 / 确认定稿
       if (method === 'POST' && subPath === '/versions') {
         const body = await readJsonBody(req);
-        const result = await publishVersion(taskId, body);
+        const result = await publishVersion(taskId, {
+          ...body, expectedRevision: req.headers['if-match'] || body.expectedRevision
+        });
         broadcast(taskId, 'task_updated', { taskId, newVersionId: result.version.id });
         return sendJson(res, 201, { ok: true, ...result });
       }
 
       if (method === 'POST' && subPath === '/drafts') {
         const body = await readJsonBody(req);
-        const version = await createDraftFromVersion(taskId, body.baseVersionId);
+        const version = await createDraftFromVersion(taskId, body.baseVersionId, req.headers['if-match']);
         broadcast(taskId, 'task_updated', { taskId, newVersionId: version.id });
         return sendJson(res, 201, { ok: true, version });
       }
@@ -517,7 +502,9 @@ export function createWorkbenchServer({ orcaClient } = {}) {
       const confirmMatch = subPath.match(/^\/versions\/([^/]+)\/confirm$/);
       if (method === 'POST' && confirmMatch) {
         const body = await readJsonBody(req);
-        const result = await confirmVersion(taskId, confirmMatch[1], body);
+        const result = await confirmVersion(taskId, confirmMatch[1], {
+          ...body, expectedRevision: req.headers['if-match'] || body.expectedRevision
+        });
         broadcast(taskId, 'task_updated', { taskId, confirmedVersionId: result.version.id });
         return sendJson(res, 200, { ok: true, ...result });
       }

@@ -1,54 +1,25 @@
-# 工作台操作约定
+# 工作台操作
 
-在本 Skill 目录执行以下命令。启动器首次读取时校验运行包，随后调用本机 Node。参数值包含空格时加引号。只打开可信原型，HTML 会在工作台同源 iframe 中执行。
+命令接在 `node scripts/launcher.mjs` 后。任务目录 D 存放 src/、current.html、pages.json 与 DESIGN.md。一次一台设备写入，切换前核实同步。有冲突时保留双方成果，核对差异再继续。每次写入使用修改前同一次 flow 的 revision 与 flowRevision，写后重新读取。不要用刷新后的令牌强行覆盖。
 
-## 任务记录示例
-
-以下示例假设任务记录与 workbench.json 同目录。延续时核对当前需求、任务 ID 和目录。跨机只传相对位置，在本机重新解析路径和端口。记录已确认的范围，更新草稿时保留其他页面的确认依据。
-
-```text
-amo-workbench: demo-home | .
-首页已确认 · weapp · home · #home · 默认态 · v2 · versions/v2/index.html
-点击课程卡片进入详情，详情页设计待确认。
-```
-
-查看旧版本或比较版本时，open 打开任务后在版本记录中选中目标版本并核对，不把默认显示的版本当成指定版本。已启用的任务若缺少运行包，保留本轮源码和待发布 HTML，恢复后先核对原基线再发布。
-
-## 打开与接续
+## 登记与发布
 
 ```sh
-node scripts/launcher.mjs verify
-node scripts/launcher.mjs list
-node scripts/launcher.mjs open --task <id>
-node scripts/launcher.mjs inspect --task <id> [--version <vN>]
+register --id <id> --title "<标题>" --project <项目> --platform weapp --dir "$D" --html "$D/current.html" --design DESIGN.md --pages-file "$D/pages.json"
+publish-version --task <id> --expect "$REV" --html "$D/current.html" --pages-file "$D/pages.json" --summary "<变化>"
 ```
 
-- 以 open 返回的回环地址为准。需要对比时在工作台打开「版本对比」，选择两个明确版本并核对页面。查看历史标注用 inspect 的 --version 参数。
-- 本机配置在 ~/.amo-workbench/config.json，可设 {"port":4310,"roots":["~/Desktop/yyyg/yyyg-dev-docs/coco_yyyg/scratch"]}。默认扫描 ~/Desktop/yyyg/yyyg-dev-docs 下各项目的 scratch。临时指定 --root 或 AMO_WORKBENCH_ROOT，可用 --port 或 AMO_WORKBENCH_PORT 改端口。AMO_WORKBENCH_HOME 可隔离本机状态，设置后须显式配置扫描目录。
-- 扫描只建立本机索引，重名、缺文件或损坏时查看警告。端口冲突时选空闲端口，保留已有服务。不要将本机注册表、日志、进程记录、工具路径或会话绑定放入同步目录。
-- 同一任务一次由一台设备编辑。切换设备前确认文件同步完成，核对当前版本和标注。离线并发无法通过版本校验完全消除。遇到 sync-conflict 文件先保留双方副本并确认整合结果。
+- 只登记首份主稿。平台可选 weapp、h5、web。使用内嵌资源的单文件 HTML，按哈希切页。清单示例 `[{"id":"home","label":"首页","hash":"#home","navStyle":"custom"}]`。异步挂载前设 window.previewReady 为 false，完成后改为 true。
+- 移动端用 data-amo-page 标记页面，data-amo-custom-header 标记自定义顶栏，海报叠加时加 is-overlay 类。小程序系统栏和胶囊由工作台绘制。底栏、吸底操作、内层滚动和自绘操作分别用 data-amo-tabbar、data-amo-sticky-footer、data-amo-scroll、data-amo-action。
+- 有 Orca 轮次用该轮发布指令，按需补 --pages-file，仅对已解决标注加 --resolve <id1,id2>。发布后核对结果版本和关键交互。
 
-## 原型与版本
-
-令 D 为该项目独立的任务目录。保留 src/、current.html、DESIGN.md 和 pages.json。单文件 HTML 内嵌资源，避免依赖某台机器的绝对地址。登记只创建第一个版本，后续使用发布命令。
+## 决定与交接
 
 ```sh
-node scripts/launcher.mjs register --id <id> --title "<标题>" --project <项目> --platform weapp --dir "$D" --html "$D/current.html" --design DESIGN.md --pages-file "$D/pages.json"
-node scripts/launcher.mjs open --task <id>
-node scripts/launcher.mjs inspect --task <id>
-node scripts/launcher.mjs publish-version --task <id> --expect <修改前的revision> --html "$D/current.html" --pages-file "$D/pages.json" --summary "<本轮变化>"
+record --task <id> --expect "$REV" --expect-flow "$N" --kind preference --mode explore --version v2 --target weapp/home/访客 --choice "采用 A" --evidence explorations/r1/a.html --next "等待应用"
 ```
 
-- 平台为 weapp、h5 或 web。页面清单示例为 `[{"id":"home","label":"首页","hash":"#home","navStyle":"custom"},{"id":"detail","label":"详情","hash":"#detail","navStyle":"default","navTitle":"详情"}]`。可设 group、scenes、navBgColor、navTextStyle。页面通过地址哈希切换。
-- 在移动原型上用 data-amo-page 标识页面容器，data-amo-custom-header 标识自定义顶栏，叠在海报上时加 is-overlay 类。底部标签栏用 data-amo-tabbar，吸底操作区用 data-amo-sticky-footer。状态栏、胶囊和原生导航由工作台绘制。异步挂载时先设置 window.previewReady = false，就绪后改为 true。
-- 只在本轮确实解决了对应标注时追加 --resolve <id1,id2>。指定讨论轮次可加 --round <轮次ID>。发布后核对新增版本、首屏和关键交互，按需对比历史版本。发布只新增本地设计版本。
-
-## 定稿
-
-先核对指定版本与用户确认范围、未解决标注和当前 DESIGN.md。只有整版确认才运行以下命令。
-
-```sh
-node scripts/launcher.mjs confirm --task <id> --version <vN> --expect <核对时的revision> --note "<确认说明>"
-```
-
-检查 confirmed/<vN>/ 下的 index.html、summary.md、confirmed.json 和可选 DESIGN.md。确认包引用 ../../src，未冻结源码本身。保留对应版本的原型和项目记录。重复定稿会拒绝覆盖。
+- --target 格式为端/画板ID/状态。模式见[设计流程](design-workflow.md)。偏好 preference 和复审 review 须传任务内相对证据路径。阶段 checkpoint 和复审可省略范围。按需加 --stage、--reason，替换同类同范围决定用 --supersedes <id>。记录避免设备信息、凭证和隐私。
+- 应用后用 applied，--version 指向结果版，另传 --from 原版和 --hash 结果 HTML 的 SHA-256。发布中断先核对结果，已经发布只补记。多范围用 --input <事件.json> 代替 --kind 及后续参数，含 mode、kind、stage、id、versionId、choice、nextAction 和 targets 数组，每项含 surface、pageId、state。应用时加 baseVersionId、sourceHash。
+- 局部确认用 page-confirmed 加 --interactions，按可独立变更的范围分别记录。将返回的 handoff 写入任务笔记供实施读取。未明确确认的范围保留为草稿。
+- 仅整版明确确认才用 `confirm --task <id> --version <vN> --expect "$REV"`。核验 confirmed/<vN>/ 的 HTML、confirmed.json、summary.md 和适用的规范快照。源码仅保留相对引用。

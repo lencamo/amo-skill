@@ -4,6 +4,8 @@ All preview modes must make the proposed change visually assessable. Interactive
 
 ## Baseline Evidence
 
+For authorized workbench exploration, apply style and component matching outside the approved changes. Stable entry and revision rules apply to the main prototype.
+
 Before choosing visual values, inspect the relevant existing screens and retain their entry points, project/identity context, and representative screenshots. Identify navigation, content width, component shape, colors, typography, spacing, and important interaction patterns. Match the project's actual theme; a previous preview's host-dependent light/dark appearance is not a universal palette.
 
 Distinguish inspected product behavior from design references and proposed changes. If there is no existing screen, use the agreed design reference and label the new surface accordingly. Never present a screenshot of an earlier prototype as the original live system.

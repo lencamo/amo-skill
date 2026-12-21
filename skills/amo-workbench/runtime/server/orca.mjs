@@ -186,6 +186,7 @@ export function buildRoundPrompt({
   task,
   taskDir,
   round,
+  revision,
   followUpText = '',
   pageLabel = ''
 }) {
@@ -240,52 +241,22 @@ export function buildRoundPrompt({
     ].join('\n');
   }
 
-  const resolveIds = (round.annotations || []).map((n) => n.id).join(',');
-  const publishCmd = [
-    `node "${CLI_PATH}" publish-version`,
-    `--task "${task.id}"`,
-    `--round "${round.id}"`,
-    `--expect-version "${task.currentVersionId}"`,
-    '--html "<新生成的HTML文件路径>"',
-    '--summary "<一句话改动说明>"',
-    resolveIds ? `--resolve "${resolveIds}"` : ''
-  ]
-    .filter(Boolean)
-    .join(' ');
-
-  if (action === 'approve') {
-    return [
-      marker,
-      '用户已在预览工作台【认可本轮修改方案】，请现在动手修改原型并发布新版本。',
-      '',
-      contextBlock,
-      followUpText ? `\n**确认时的补充说明**：\n${followUpText}` : '',
-      '',
-      '执行要求：',
-      `1. 按刚确认的方案更新原型（当前参考 HTML：\`${currentHtml}\`，若有对应源码工程优先改源码再构建单文件 HTML）；`,
-      '2. 验证生成的新 HTML 在电脑/手机端均正常可操作；',
-      `3. 运行以下命令把新版本登记到工作台（工作台会自动刷新切换到新版）：\n   \`${publishCmd}\``,
-      '4. 回复一句简短的改动总结。'
-    ]
-      .filter(Boolean)
-      .join('\n');
-  }
-
-  // direct_apply：用户明确跳过方案讨论，要求直接修改预览
+  if (!revision) throw new Error('发布指令缺少任务修订号');
+  const direct = action === 'direct_apply';
+  const cli = `node "${CLI_PATH}"`;
+  const command = [
+    `${cli} publish-version --task "${task.id}" --round "${round.id}" --expect "${revision}"`,
+    '--html "<新生成的HTML文件路径>" --summary "<一句话改动说明>"'
+  ].join(' ');
   return [
     marker,
-    '用户在预览工作台选择【直接修改预览】（小改直通模式），请直接更新原型并发布新版本。',
-    '',
+    direct ? '用户要求直接修改预览。' : '用户已认可本轮方案，请修改预览。',
     contextBlock,
-    '',
-    round.pageNote ? `**整页/布局意见**：\n${round.pageNote}` : '',
-    annotationLines.length ? `**局部标注（${annotationLines.length} 条）**：\n${annotationLines.join('\n')}` : '',
-    '',
-    '执行要求：',
-    '1. 按以上意见更新原型并检查双端显示；',
-    `2. 运行以下命令发布新版到工作台：\n   \`${publishCmd}\``,
-    '3. 回复一句简短的改动总结。'
-  ]
-    .filter(Boolean)
-    .join('\n');
+    direct ? round.pageNote : followUpText,
+    direct && annotationLines.length ? annotationLines.join('\n') : '',
+    `修改前执行 \`${cli} flow --task "${task.id}"\`，核对设计依据与下方修订号，冲突时停止发布。`,
+    '按约定范围更新源码、构建单文件 HTML 并核验相关页面。仅对已解决标注追加 --resolve <ID列表>。',
+    `验证后发布一次：\n\`${command}\``,
+    '按 amo-workbench 记录应用结果，简述改动和未验证项。'
+  ].filter(Boolean).join('\n');
 }

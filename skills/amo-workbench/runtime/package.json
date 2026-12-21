@@ -1,6 +1,6 @@
 {
   "name": "amo-workbench",
-  "version": "0.4.1",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "description": "Local multi-screen UI preview, DESIGN.md inspection, and version confirmation workbench",

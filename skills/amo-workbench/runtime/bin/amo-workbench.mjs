@@ -13,6 +13,9 @@ import {
 } from '../server/store.mjs';
 import { listOrcaSessions } from '../server/orca.mjs';
 
+import { decisionFromFlags, fileHash, readFlow, recordDecision } from '../server/design-flow.mjs';
+import { reviewDesign } from '../server/design-review.mjs';
+
 function parseArgs(argv) {
   const positionals = [];
   const flags = {};
@@ -58,6 +61,26 @@ async function main() {
       return;
     }
     for (const warning of result.warnings) console.error(warning);
+  }
+
+  if (['flow', 'record', 'review'].includes(command)) {
+    const input = flags.input ? JSON.parse(await fs.readFile(path.resolve(flags.input), 'utf8')) : undefined;
+    let result;
+    if (command === 'record') {
+      if (flags.input && flags.kind) throw new Error('请选择参数或文件中的一种记录方式');
+      result = await recordDecision(flags.task, flags.input ? input : decisionFromFlags(flags), flags.expect, flags['expect-flow']);
+      await pingRunningServer(port, flags.task);
+    } else if (command === 'review') {
+      const { manifest, taskDir } = await loadTaskState(flags.task);
+      result = reviewDesign(manifest, flags.version || manifest.currentVersionId, input);
+      if (await fileHash(taskDir, 'versions/' + result.versionId + '/index.html') !== result.sourceHash) {
+        throw new Error('复审快照校验不符');
+      }
+    } else {
+      result = await readFlow(flags.task, { history: flags.history === 'full' });
+    }
+    console.log(JSON.stringify({ ok: true, ...result }, null, 2));
+    return;
   }
 
   if (command === 'inspect') {
@@ -173,7 +196,10 @@ async function main() {
   }
 
   if (command === 'list') {
-    const tasks = await listRegisteredTasks();
+    const entries = await listRegisteredTasks();
+    const tasks = flags.view === 'brief'
+      ? entries.map(({ id, title, project, taskDir, currentVersionId }) => ({ id, title, project, taskDir, currentVersionId }))
+      : entries;
     console.log(JSON.stringify({ ok: true, tasks }, null, 2));
     return;
   }
@@ -190,10 +216,14 @@ async function main() {
   node bin/amo-workbench.mjs start [--port 4310] [--root <任务根目录>]
   node bin/amo-workbench.mjs discover [--root <任务根目录>]
   node bin/amo-workbench.mjs inspect --task <id> [--version <vN>]
+  node bin/amo-workbench.mjs flow --task <id> [--history full]
+  node bin/amo-workbench.mjs record --task <id> --expect <revision> --expect-flow <序号> --kind <类型> --version <vN> --mode <模式> --choice <决定> --next <下一步> [--target <端/画板/状态>] [--evidence <相对路径>] [--interactions <交互>] [--from <原版> --hash <新稿SHA256>]
+  node bin/amo-workbench.mjs record --task <id> --expect <revision> --expect-flow <序号> --input <单条决定.json>
+  node bin/amo-workbench.mjs review --task <id> [--version <vN>] [--input <量测与组件.json>]
   node bin/amo-workbench.mjs register --id <id> --title <标题> --dir <任务目录> --html <原型HTML> [--project <项目>] [--platform weapp|h5|web] [--device desktop|mobile] [--design <DESIGN.md>] [--pages-file <pages.json>]
   node bin/amo-workbench.mjs publish-version --task <id> --html <新HTML> --expect <revision> [--pages-file <pages.json>] [--round <roundId>] [--summary <说明>] [--resolve <note1,note2>]
   node bin/amo-workbench.mjs confirm --task <id> --version <vN> --expect <revision> [--note <备注>]
-  node bin/amo-workbench.mjs list
+  node bin/amo-workbench.mjs list [--view brief]
   node bin/amo-workbench.mjs sessions [--repo <repoName>]
 `);
 }

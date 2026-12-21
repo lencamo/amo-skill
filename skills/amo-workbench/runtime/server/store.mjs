@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import os from 'node:os';
 
 import { designReference, getWorkbenchHome, scanTasks, validId } from './local.mjs';
 export { getWorkbenchHome };
@@ -95,7 +96,7 @@ async function exists(targetPath) {
 /**
  * 原子写入 JSON，避免并发或中途退出破坏已有任务记录。
  */
-async function writeJsonAtomic(filePath, data) {
+export async function writeJsonAtomic(filePath, data) {
   await fs.mkdir(path.dirname(filePath), { recursive: true });
   const tempPath = `${filePath}.${process.pid}.${crypto.randomBytes(4).toString('hex')}.tmp`;
   await fs.writeFile(tempPath, JSON.stringify(data, null, 2) + '\n', 'utf8');
@@ -487,7 +488,35 @@ export async function saveRound(taskDir, round) {
   return round;
 }
 
-export async function loadTaskState(taskId) {
+// 同一台机器的 CLI 与服务即使用不同注册表，也必须串行更新同一个任务。
+export async function withTaskWriter(taskId, action) {
+  const dir = await fs.realpath(await resolveTaskDir(taskId));
+  const lock = path.join(os.tmpdir(), 'amo-write-' + sha256(dir));
+  try {
+    await fs.mkdir(lock);
+  } catch (error) {
+    if (error.code !== 'EEXIST') throw error;
+    throw conflict('任务正在写入；若进程已中断，核对后清理本机锁 ' + lock);
+  }
+  try {
+    return await action();
+  } finally {
+    await fs.rmdir(lock);
+  }
+}
+
+// 轮次本身参与修订校验。派发时只替换本轮，避免把期间的其他修改当作已核对。
+export function taskRevision({ manifest, annotations, rounds, flowText }, updatedRound) {
+  if (updatedRound) {
+    rounds = [...rounds.filter(r => r.id !== updatedRound.id), sharedRound(updatedRound)]
+      .sort((a, b) => (a.number || 0) - (b.number || 0));
+  }
+  const parts = [manifest, annotations, rounds];
+  if (flowText != null) parts.push(sha256(flowText));
+  return sha256(JSON.stringify(parts));
+}
+
+export async function loadTaskState(taskId, { includeFlow = false } = {}) {
   const { taskDir, orcaSessionId = '' } = await registeredTask(taskId);
   const manifest = await readJsonStrict(getManifestPath(taskDir), null);
   if (!manifest) {
@@ -500,8 +529,16 @@ export async function loadTaskState(taskId) {
   const designDoc = await resolveDesignDoc(taskDir, manifest, { includeContent: false });
   if (manifest.id !== taskId) throw conflict('任务目录与登记 ID 不符');
   delete manifest.orcaSessionId;
-  const revision = sha256(JSON.stringify([manifest, annotations, rounds]));
-  return { taskDir, manifest, annotations, rounds, designDoc, revision, orcaSessionId };
+  // 旧任务不建文件、不改变修订值。流程正文仅供显式读取，不随普通浏览返回。
+  const flowPath = path.join(taskDir, 'design-flow.json');
+  const stat = await fs.lstat(flowPath).catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+  });
+  if (stat && !stat.isFile()) throw conflict('设计记录不是普通文件');
+  const flowText = stat ? await fs.readFile(flowPath, 'utf8') : null;
+  const revision = taskRevision({ manifest, annotations, rounds, flowText });
+  return { taskDir, manifest, annotations, rounds, designDoc, revision, orcaSessionId,
+    ...(includeFlow ? { flowText } : {}) };
 }
 
 export async function readDesignDoc(taskId) {
@@ -657,7 +694,11 @@ export async function createNextRound(taskId, {
   return { taskDir, round };
 }
 
-export async function publishVersion(taskId, {
+export function publishVersion(taskId, options) {
+  return withTaskWriter(taskId, () => publishDraft(taskId, options));
+}
+
+async function publishDraft(taskId, {
   htmlPath,
   htmlContent,
   originVersionId,
@@ -668,7 +709,8 @@ export async function publishVersion(taskId, {
   roundId = '',
   resolveAnnotationIds = []
 }) {
-  const { taskDir, manifest, annotations, revision } = await loadTaskState(taskId);
+  const { taskDir, manifest, annotations, revision, flowText } = await loadTaskState(taskId, { includeFlow: true });
+  if (flowText !== null && !expectedRevision) throw conflict('设计任务须核对完整修订号');
   assertRevision(revision, expectedRevision);
   await assertNoConflictFiles(taskDir);
   assertRevision(manifest.currentVersionId, expectedVersion);
@@ -688,10 +730,10 @@ export async function publishVersion(taskId, {
   const now = nowIso();
   const sourceHash = sha256(html);
   const versionDir = path.join(getVersionsDir(taskDir), versionId);
-  if (pages) {
-    for (const previous of manifest.versions) previous.pages ??= manifest.pages;
-    manifest.pages = pages;
-  }
+  // 即使画板没变，也要在当前版本转为历史版本前固定清单，避免旧版丢失关联依据。
+  const previous = manifest.versions.find(v => v.id === manifest.currentVersionId);
+  if (previous) previous.pages ??= manifest.pages;
+  if (pages) manifest.pages = pages;
   const meta = {
     id: versionId,
     pages: manifest.pages,
@@ -745,8 +787,9 @@ export async function publishVersion(taskId, {
   return { version: meta, manifest };
 }
 
-export async function createDraftFromVersion(taskId, baseVersionId) {
+export async function createDraftFromVersion(taskId, baseVersionId, expectedRevision) {
   const { taskDir, manifest, annotations, revision } = await loadTaskState(taskId);
+  assertRevision(revision, expectedRevision);
   const baseId = baseVersionId || manifest.currentVersionId;
   const htmlPath = getVersionHtmlPath(taskDir, baseId);
   if (!(await exists(htmlPath))) {
@@ -781,8 +824,13 @@ export async function createDraftFromVersion(taskId, baseVersionId) {
   return version;
 }
 
-export async function confirmVersion(taskId, versionId, { location = null, note = '', expectedRevision } = {}) {
-  const { taskDir, manifest, annotations, rounds, revision } = await loadTaskState(taskId);
+export function confirmVersion(taskId, versionId, options) {
+  return withTaskWriter(taskId, () => freezeVersion(taskId, versionId, options));
+}
+
+async function freezeVersion(taskId, versionId, { location = null, note = '', expectedRevision } = {}) {
+  const { taskDir, manifest, annotations, rounds, revision, flowText } = await loadTaskState(taskId, { includeFlow: true });
+  if (flowText !== null && !expectedRevision) throw conflict('设计任务须核对完整修订号');
   assertRevision(revision, expectedRevision);
   await assertNoConflictFiles(taskDir);
   const targetId = versionId || manifest.currentVersionId;

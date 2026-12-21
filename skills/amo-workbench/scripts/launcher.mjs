@@ -15,7 +15,7 @@ async function verify() {
   const bytes = await fs.readFile(new URL('bundle.json', base));
   const { version, hashes } = JSON.parse(bytes);
   for (const file of ['package.json', 'bin/amo-workbench.mjs', 'web/app.js', 'web/index.html',
-    'web/styles.css', 'server/index.mjs', 'server/local.mjs', 'server/store.mjs', 'server/orca.mjs']) {
+    'web/styles.css', 'server/index.mjs', 'server/local.mjs', 'server/store.mjs', 'server/orca.mjs', 'server/design-flow.mjs', 'server/design-review.mjs']) {
     if (hash(await fs.readFile(new URL(file, base))) !== hashes[file]) throw new Error('运行包校验失败 ' + file);
   }
   if (JSON.parse(await fs.readFile(new URL('package.json', base))).version !== version) {
@@ -86,7 +86,7 @@ async function main() {
   const [command = 'open', ...args] = process.argv.slice(2);
   const bundle = await verify();
   if (command === 'verify') return console.log(JSON.stringify({ ok: true, ...bundle }));
-  if (!['verify','open','help','list','discover','start','inspect','sessions','register','publish-version','confirm'].includes(command)) {
+  if (!['verify','open','help','list','discover','start','inspect','flow','record','review','sessions','register','publish-version','confirm'].includes(command)) {
     throw new Error('未知操作，请使用 help 查看命令');
   }
   if (command === 'help') {
