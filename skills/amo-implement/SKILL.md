@@ -1,8 +1,8 @@
 ---
 name: amo-implement
-description: Use when implementing an already defined proposal or bounded change and verifying the result, balancing code efficiency, concision, readability, and maintainability while keeping comments high-signal and frontend UI free of conversation or process notes. Do not use for open-ended solution design or standalone code review.
+description: Use for WeChat DevTools preview and simulator control, or when implementing an already defined proposal or bounded change and verifying the result, balancing code efficiency, concision, readability, and maintainability while keeping comments high-signal and frontend UI free of conversation or process notes. Do not use for open-ended solution design or standalone code review.
 metadata:
-  version: '0.23.0'
+  version: '0.24.0'
 ---
 
 # Amo Implement
@@ -15,6 +15,7 @@ Prefix complete stage or feature implementation summaries inline with `🔨 [amo
 
 ## Use When
 
+- Opening, detaching or pinning a WeChat DevTools simulator for an existing project.
 - Requirements or the repair boundary are already clear and the user asks to implement and verify them.
 
 ## Do Not Use
@@ -24,10 +25,13 @@ Prefix complete stage or feature implementation summaries inline with `🔨 [amo
 
 ## Workflow
 
+For WeChat DevTools, read [simulator operations](references/wechat-devtools.md) first. For preview or window control alone, follow only that guide.
+
 1. Confirm scope, project conventions, and existing type contracts. Before changing a shared contract, trace its direct callers, tests, and data producers/consumers together within the repair boundary rather than discovering them piecemeal across review rounds. For UI work, confirm the actual page entry, worktree services, API/data source, and login/access state first.
    - In Orca workspace coordination mode, verify session workspace, execution host, checkout and branch match the task before implementation. Route main-workspace implementation requests through the installed `amo-deliver` skill's “Orca Workspace Coordination (Opt-in)” rules; continue directly in the correct task worktree. Correct mismatches before proceeding.
    - Before editing a new Git-backed task, read [branch overlap scan](references/branch-overlap-scan.md): confirm the latest target branch and run this skill's `scripts/scan_active_branches.py` with `--days 7 --base <actual-target-ref>`. Reuse a current kickoff result; the scan is an overlap warning, not proof of merge compatibility.
    - Before changing queries, data processing, page requests, concurrency, initialization, or caching, read and apply [performance impact checks](references/performance-impact-checks.md) through verification, even when the task skips design.
+   - Before implementing or checking WeChat mini program UI, read [layout and verification](references/miniapp-implementation.md).
 2. Implement only the changes required by the scope. For an approved UI proposal, pin its version and agreed layout, control hierarchy, defaults, and interactions; map changed surfaces to reference locations, component configurations, and verification evidence in the existing task record, at a detail level proportionate to scope. Identify necessary real-data/API differences rather than silently redesigning it.
    - When the user or this task's approval record specifies a workbench design, read the pinned files directly. Match task ID, surface, page, state and version. For whole-version approval use `confirmed/<vN>/confirmed.json`, its sibling HTML and design snapshot. For page approval use the recorded page and hash in `versions/<vN>/index.html` and scope changes to approved pages. Never substitute a newer draft or treat the live source directory as frozen. Resolve missing or conflicting evidence before implementing the affected UI. Compare the running result against that same reference. Ordinary edits require no workbench service or installation.
 3. Self-check requirement completion, preserved behavior, scope discipline, and code hygiene in the diff; fix task-introduced issues immediately without scheduling a separate review for basic requirement completion. When a UI mismatch is found, check other in-scope uses of the same pattern across affected views and platforms.

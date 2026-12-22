@@ -2,6 +2,11 @@
 
 Read the sections selected by SKILL.md. Use each row when its trigger appears in the scoped change; these are investigation prompts, not automatic findings or mandatory test runs.
 
+## WeChat mini program UI
+
+- Trace full-width roots through target styles and component boundaries. Prove any extra gutter, clipped image or blocked last action at a reachable width and state. Exclude intentional insets and H5-only caps.
+- Check visible TabBar artwork, safe areas and custom overlays against the agreed UI. For native prompts check behavior and copy. A different system style or bitmap size alone proves no defect.
+
 ## Vue / TypeScript
 
 | Changed area | Trace | Check before reporting |

@@ -2,7 +2,7 @@
 name: amo-preview
 description: Build or revise UI proposal previews as rendered effect images, clean or annotated interactive HTML, or both, reusing the product's existing interface language by default. Use across web, mobile, and admin interfaces before implementation, not for illustrations, production code, or UX audits.
 metadata:
-  version: '0.13.1'
+  version: '0.14.0'
 ---
 
 # Amo Preview
@@ -47,6 +47,7 @@ Do not generate separate clean and annotated deliverables unless requested. Foll
 ## Workflow
 
 1. Read the discussed approach, settled decisions, project instructions, applicable project UI skills, and any existing preview. Select the delivery mode and, for HTML, the presentation; read [preview-contract.md](references/preview-contract.md). Read [screenshot-framing.md](references/screenshot-framing.md) for delivered screenshots; for effect images, also read [rendered-images.md](references/rendered-images.md).
+   - For WeChat mini programs, first read [native UI and artwork](references/miniapp-design.md) to scope the design.
 2. Inspect the relevant running interface under the correct project and identity using available browser, device, or runtime tools. Use design files and code as supporting evidence. If inspection is unavailable, report the gap and use supplied references only as permitted by the task and project rules; do not claim an uninspected style match.
 3. Establish the per-surface changes and target states under the contract's fidelity rules; for HTML, retain the product navigation and entry paths relevant to the proposal. Resolve material business uncertainty with the user. For revisions involving layout, structure, or open-ended design adjustments, present a concrete change plan (affected areas, expected outcome, and tradeoffs) and wait for user approval before editing the main preview; apply directly only for unambiguous minor tweaks or when the user asks to apply immediately.
 4. Build or update the requested preview. For localized image-only previews, prefer temporary DOM/CSS changes in a dedicated page of the existing interface. Use isolated local HTML for new surfaces, connected flows, or changes that cannot be reliably represented in that page; for revisions of the main interactive preview, rebuild its existing entry. Follow the interactive contract when HTML is a deliverable.

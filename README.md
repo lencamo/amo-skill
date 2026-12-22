@@ -11,7 +11,7 @@ Amo skills for engineering work: design, preview, implementation, review, delive
 | [`amo-design`](skills/amo-design/SKILL.md) | Pre-coding feature or behavior design, bug root-cause diagnosis, structural refactoring, proposal pressure-testing, implementation breakdown, and external research |
 | [`amo-preview`](skills/amo-preview/SKILL.md) | Preview UI changes as rendered effect images, clean or annotated interactive HTML, or both, reusing the inspected product appearance by default |
 | [`amo-workbench`](skills/amo-workbench/SKILL.md) | Explore mini program and H5 designs, track decisions, review states and manage local prototype versions and approvals on request |
-| [`amo-implement`](skills/amo-implement/SKILL.md) | Implement defined changes and verify results, balancing code efficiency, concision, readability, and maintainability |
+| [`amo-implement`](skills/amo-implement/SKILL.md) | Implement and verify defined changes, including WeChat DevTools preview and simulator control |
 | [`amo-review`](skills/amo-review/SKILL.md) | Read-only risk-proportionate static correctness review and review-feedback verification |
 | [`amo-deliver`](skills/amo-deliver/SKILL.md) | Coordinate lightweight or staged delivery, risk-gated independent review, focused repair rechecks, and closeout |
 | [`amo-draft`](skills/amo-draft/SKILL.md) | Write focused documentation and copy free of conversation or process noise |
