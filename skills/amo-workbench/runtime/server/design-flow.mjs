@@ -14,7 +14,7 @@ const kinds = {
   'page-confirmed': '已确认页面', review: '复审'
 };
 const fields = ['id', 'kind', 'mode', 'stage', 'versionId', 'nextAction', 'choice', 'reason',
-  'preserve', 'evidence', 'targets', 'baseVersionId', 'sourceHash', 'supersedes'];
+  'preserve', 'evidence', 'targets', 'baseVersionId', 'sourceHash', 'supersedes', 'selection'];
 const text = value => typeof value === 'string' && !!value.trim();
 const digest = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
 
@@ -38,6 +38,11 @@ function checkDecision(d, saved = false) {
     if (d.kind === 'page-confirmed') check(text(t.interactions), '单页确认须注明交互');
     if (saved) check(typeof t.route === 'string', '缺少已记录的路由');
   }
+  if (d.selection !== undefined) {
+    const s = d.selection;
+    check(d.kind === 'preference' && validId(s?.packId) && Array.isArray(s.picks) &&
+      s.picks.every(i => Number.isInteger(i) && i >= 0) && Object.keys(s).every(k => ['packId','picks'].includes(k)), '分项选择无效');
+  }
   const keys = scope(d);
   check(new Set(keys).size === keys.length, '重复的适用范围');
   if (d.kind === 'preference' || d.kind === 'review') check(text(d.evidence), '偏好和复审须关联证据');
@@ -57,7 +62,7 @@ function checkReplacement(d, prior) {
     '只能显式替代仍生效的同类同范围决定');
 }
 
-function parseFlow({ manifest, flowText }) {
+export function parseFlow({ manifest, flowText }) {
   if (flowText === null) return { schema: 1, taskId: manifest.id, rulesVersion: '1', flowRevision: 0, decisions: [] };
   const flow = JSON.parse(flowText);
   check(flow?.schema === 1 && flow.rulesVersion === '1' && flow.taskId === manifest.id &&
@@ -99,8 +104,8 @@ function activeDecisions(flow) {
   return flow.decisions.filter(d => !replaced.has(d.id));
 }
 
-export async function readFlow(taskId, { history = true } = {}) {
-  const state = await loadTaskState(taskId, { includeFlow: true });
+export async function readFlow(taskId, { history = true, state: snapshot } = {}) {
+  const state = snapshot || await loadTaskState(taskId, { includeFlow: true });
   const { manifest, revision, taskDir } = state;
   const flow = parseFlow(state);
   const warnings = [];

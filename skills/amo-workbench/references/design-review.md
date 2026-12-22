@@ -14,4 +14,4 @@ const report = await reviewBoards(page, { url, versionId: 'v2', pageIds: ['home'
 
 默认量测 320、375、390 px 的首屏与底部。按项目传入 minTarget、spacing（selector、property、expected）、业务路径数组 routes 和组件到画板 ID 数组的映射 components。也可用 `review --task <id> --version <vN>` 只列清单，追加 `--input <报告.json>` 复核数据。
 
-在 reviews/<轮次>/ 保存报告与证据。核对 findings、pending 和 missingRoutes。采样不证明交互或真机通过，无业务清单不判路由完整。另验实际点击、返回、异常恢复与平台行为。记录问题影响、例外、建议和复测，按[操作约定](workbench-contract.md)关联 review 结论。对用户突出本次变化、待决定和未验证项。
+将 reviewBoards 返回值原样保存至 reviews/<轮次>/report.json。记录 review 时用该文件作为 evidence，目标注明对应端和画板。可在 samples 的 issues 中补充 selector、target 和 suggestion 供界面定位。核对 findings、pending 和 missingRoutes。按[画板清单](components.md)复查缺失状态、实例唯一性和应用前后未选范围。采样不证明交互或真机通过，无业务清单不判路由完整。另验实际点击、返回、异常恢复与平台行为。记录问题影响、例外、建议和复测，按[操作约定](workbench-contract.md)关联 review 结论。对用户突出本次变化、待决定和未验证项。

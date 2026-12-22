@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>amo · 预览工作台</title>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/components.css">
 </head>
 <body>
   <svg class="symbols" aria-hidden="true">
@@ -64,7 +66,7 @@
           <svg><use href="#i-comment"/></svg>辅助批注
           <span class="mini-badge" id="drawer-note-badge" hidden>0</span>
         </button>
-        <button class="button primary" id="confirm">确认这一版<svg><use href="#i-check"/></svg></button>
+        <div class="scope-control"><button class="button primary" id="confirm">确认这一版<svg><use href="#i-check"/></svg></button><button class="button primary" id="scope" aria-label="选择确认范围" hidden><svg><use href="#i-down"/></svg></button></div>
       </div>
     </header>
 
@@ -78,6 +80,9 @@
         <svg class="down"><use href="#i-down"/></svg>
       </button>
 
+      <div id="flow-progress" hidden></div>
+      <div id="studio-tabs" hidden></div>
+      <nav id="studio-tree" hidden></nav>
       <div class="section-label">
         页面<span id="page-count">0</span>
         <button class="icon-button" id="toggle-page-search" aria-label="查找页面"><svg><use href="#i-search"/></svg></button>
@@ -102,6 +107,7 @@
       </div>
     </aside>
 
+    <section id="studio" hidden></section>
     <main class="main">
       <div class="preview-toolbar">
         <div class="mode-switch" id="tool-switch">
@@ -123,6 +129,7 @@
           <button class="zoom-pill fold-toggle active" id="toggle-fold-line" title="显示或隐藏首屏高度参考虚线">首屏线 812</button>
         </div>
         <div class="tool-divider"></div>
+        <button id="page-info" class="zoom-pill" hidden>页面详情</button>
         <button class="proto-launch-btn" id="open-proto-player" title="以标准设备视口打开完整可交互预览 (P)">
           <svg><use href="#i-play"/></svg>交互预览
         </button>
@@ -149,6 +156,7 @@
       </footer>
     </main>
 
+    <aside class="studio-panel" id="page-details" hidden></aside>
     <aside class="inspector" id="inspector" hidden>
       <div class="inspector-tabs">
         <button class="tab-btn active" data-tab="annotations">

@@ -1,3 +1,5 @@
+import { pageHash } from './component-model.js';
+import { mountStudio } from './studio.js';
 (() => {
   'use strict';
 
@@ -183,7 +185,9 @@
   }
 
   function syncPanShield() {
-    const activePan = app.spacePressed || !!app.dragging;
+    // 未超过拖动阈值时让按下、抬起落在同一画板，保留单击选实例和双击聚焦。
+    const activePan = app.spacePressed || !!app.dragging &&
+      (app.dragging.moved || app.dragging.button === 1 || app.mode === 'annotate');
     panShield.hidden = !activePan;
     panShield.classList.toggle('dragging', !!app.dragging);
     canvas.classList.toggle('pan-ready', app.mode === 'browse' || activePan);
@@ -426,6 +430,7 @@
       app.showWechatChrome = nextChrome;
       renderPlatformViewSwitch();
       if (!changed) return;
+      renderChrome();
       for (const entry of app.artboards.values()) {
         if (entry.ready) expandArtboardToFullHeight(entry);
       }
@@ -459,6 +464,7 @@
     app.drawerOpen = !!open;
     $('.workbench').classList.toggle('drawer-open', app.drawerOpen);
     $('#inspector').hidden = !app.drawerOpen;
+    studio.drawer();
     requestAnimationFrame(() => scheduleHydration());
   }
 
@@ -727,6 +733,10 @@
 
   function handleGlobalKeyDown(event) {
     if (dialog.open) return;
+    if (!$('#studio').hidden) {
+      if (event.key === 'Escape') studio.close();
+      return;
+    }
     if (app.protoOpen) {
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -1161,7 +1171,7 @@
               setTimeout(syncProtoPlayerChrome, 140);
             } else {
               const first = viewPages()[0];
-              const hash = first?.hash || (first?.id && first.id !== 'index' ? `#${first.id}` : '');
+              const hash = pageHash(first);
               app.protoHistory = [hash];
               loadProtoPlayer(hash);
             }
@@ -1231,7 +1241,7 @@
   function openProtoPlayer(startPageId = app.pageId) {
     if (!app.manifest || !app.viewingVersionId) return;
     const page = pageMap()[startPageId] || viewPages()[0];
-    const hash = page?.hash || (page?.id && page.id !== 'index' ? `#${page.id}` : '');
+    const hash = pageHash(page);
     app.protoOpen = true;
     app.protoStartHash = hash;
     app.protoHistory = [hash];
@@ -1260,7 +1270,7 @@
 
     const gen = app.boardGeneration;
     const { w, h } = getViewport(app.device);
-    const targetHash = hash || entry.page.hash || (entry.page.id && entry.page.id !== 'index' ? `#${entry.page.id}` : '');
+    const targetHash = hash || pageHash(entry.page);
     const stamp = forceReload ? Date.now() : app.artboardStamp;
     const src = `/api/tasks/${encodeURIComponent(app.taskId)}/versions/${encodeURIComponent(app.viewingVersionId)}/prototype.html?t=${stamp}${targetHash}`;
 
@@ -1532,7 +1542,7 @@
         const cardsHtml = sec.items
           .map((p) => {
             globalIdx += 1;
-            const targetHash = p.hash || (p.id && p.id !== 'index' ? `#${p.id}` : '');
+            const targetHash = pageHash(p);
             const pendingCount = notes.filter((n) => n.page === p.id && n.status === 'pending').length;
             return `
               <article class="artboard ${p.id === app.pageId ? 'active-artboard' : ''}" data-page-id="${esc(p.id)}" style="width:${w}px">
@@ -1621,6 +1631,7 @@
     $('#comment-input').disabled = !isEditable();
     $('#add-note').disabled = !isEditable();
     setMode(app.mode);
+    studio.refresh();
   }
 
   function renderDiscussion() {
@@ -2110,17 +2121,20 @@ radiusCard: "24rpx"
 
   async function copyContextAction() {
     if (!app.manifest) return;
-    const { w, h } = getViewport(app.device);
+    const selection = studio.selection();
+    const activeId = selection?.id || app.pageId;
+    const { w, h } = selection || getViewport(app.device);
     const v = currentVersion();
-    const p = pageMap()[app.pageId];
-    const hash = p?.hash || (app.pageId && app.pageId !== 'index' ? `#${app.pageId}` : '');
+    const p = pageMap()[activeId];
+    const hash = pageHash(p || { id:activeId });
     const lines = [
       `预览任务：${app.manifest.title} (${app.taskId})`,
-      `当前画面：${pageLabel(app.pageId)}${hash ? ' ' + hash : ''}（共 ${viewPages().length} 屏 · 缩放 ${Math.round(app.cam.zoom * 100)}%）· ${surfaceLabel()} (${w}×${h}) · 版本 ${v?.id || app.viewingVersionId}`,
+      `当前画面：${pageLabel(activeId)}${hash ? ' ' + hash : ''}（共 ${viewPages().length} 屏 · 缩放 ${Math.round((selection?.zoom || app.cam.zoom) * 100)}%）· ${surfaceLabel()} (${w}×${h}) · 版本 ${v?.id || app.viewingVersionId}`,
       `任务目录：${app.taskDir}`,
       `版本 HTML：${app.taskDir}/versions/${v?.id || app.viewingVersionId}/index.html`,
       app.designDoc?.path ? `设计规范：${app.designDoc.path}${app.designDoc.exists ? '' : '（待创建）'}` : ''
     ].filter(Boolean);
+    if (studio.context()) lines.push(studio.context());
     const text = lines.join('\n');
     try {
       await navigator.clipboard.writeText(text);
@@ -2261,7 +2275,7 @@ radiusCard: "24rpx"
       `
       )
       .join('');
-    showDialog('版本记录', `<div class="dialog-body">${rows}</div>`);
+    showDialog('版本记录', `<div class="dialog-body">${rows}${studio.history()}</div>`);
     dialog.querySelectorAll('[data-view-ver]').forEach((b) => {
       b.onclick = () => {
         dialog.close();
@@ -2320,7 +2334,7 @@ radiusCard: "24rpx"
       'compare-dialog'
     );
 
-    const hash = pageMap()[app.pageId]?.hash || (app.pageId && app.pageId !== 'index' ? `#${app.pageId}` : '');
+    const hash = pageHash(pageMap()[app.pageId] || { id:app.pageId });
     const refreshCompareFrames = () => {
       const { w, h } = getViewport(cmpDevice);
       const maxColW = cmpDevice === 'mobile' ? 400 : 590;
@@ -2414,7 +2428,12 @@ radiusCard: "24rpx"
       `<button class="button" data-close-dialog>继续调整</button><button class="button primary" id="do-confirm">确认定稿</button>`
     );
 
+    const { taskId, viewingVersionId, revision } = app;
     $('#do-confirm').onclick = async () => {
+      if (taskId !== app.taskId || viewingVersionId !== app.viewingVersionId || revision !== app.revision) {
+        dialog.close();
+        return notify('任务已变化，请重新核对确认范围');
+      }
       try {
         await api(`/api/tasks/${encodeURIComponent(app.taskId)}/versions/${encodeURIComponent(app.viewingVersionId)}/confirm`, {
           method: 'POST',
@@ -2508,8 +2527,11 @@ radiusCard: "24rpx"
       renderPlatformViewSwitch();
     }
 
+    // CLI 发布只发刷新事件。跟随当前稿的窗口切到新版本，查看历史时保留原选择。
     if (forceVersionId) {
       app.viewingVersionId = forceVersionId;
+    } else if (!switchedTask && prevVersion === prevManifest.currentVersionId && prevVersion !== app.manifest.currentVersionId) {
+      app.viewingVersionId = app.manifest.currentVersionId;
     } else if (!app.viewingVersionId || prevTask !== taskId || !app.manifest.versions.some((v) => v.id === app.viewingVersionId)) {
       app.viewingVersionId = app.manifest.currentVersionId;
     }
@@ -2588,7 +2610,7 @@ radiusCard: "24rpx"
   $('#proto-close').onclick = closeProtoPlayer;
   $('#proto-go-home').onclick = () => {
     const first = viewPages()[0];
-    const hash = first?.hash || (first?.id && first.id !== 'index' ? `#${first.id}` : '');
+    const hash = pageHash(first);
     loadProtoPlayer(hash);
   };
   $('#proto-reset').onclick = () => loadProtoPlayer(app.protoStartHash);
@@ -2629,6 +2651,7 @@ radiusCard: "24rpx"
     const dy = event.clientY - app.dragging.startY;
     if (!app.dragging.moved && Math.hypot(dx, dy) >= 4) {
       app.dragging.moved = true;
+      syncPanShield();
     }
     if (!app.dragging.moved) return;
     app.cam.x = app.dragging.originX + dx;
@@ -2667,6 +2690,13 @@ radiusCard: "24rpx"
       const pid = targetArtboard.dataset.artboardHead || targetArtboard.dataset.artboardShield;
       activatePage(pid, { focus: false });
       ensureArtboardLoaded(pid);
+      const frame = app.artboards.get(pid)?.iframe;
+      if (targetArtboard.dataset.artboardShield && frame?.contentDocument) {
+        const box = frame.getBoundingClientRect();
+        const scale = box.width / frame.offsetWidth;
+        const node = frame.contentDocument.elementFromPoint((event.clientX-box.left)/scale, (event.clientY-box.top)/scale);
+        if (node) studio.pick(pid,node);
+      }
     }
   });
 
@@ -2836,13 +2866,16 @@ radiusCard: "24rpx"
   };
   $('#open-design-doc').onclick = openDesignDoc;
   $('#copy-context-btn').onclick = copyContextAction;
-  $('#toggle-drawer').onclick = () => setDrawer(!app.drawerOpen);
+  $('#toggle-drawer').onclick = () => { studio.close(); setDrawer(!app.drawerOpen); };
   $('#close-drawer').onclick = () => setDrawer(false);
   $('#orca-picker-btn').onclick = openOrcaPicker;
   $('#task-switcher').onclick = openTaskSwitcher;
   $('#history').onclick = openVersionHistory;
-  $('#compare').onclick = openCompare;
-  $('#confirm').onclick = confirmOrCreateDraft;
+  const studio = mountStudio({ app, api, esc, icon, notify, viewPages, isEditable, showDialog, dialog,
+    activatePage, setDrawer, openCompare, openOrcaPicker, confirmOrCreateDraft, getSurfaceChromeMode, resolveWeappNavSpec,
+    renderWechatChromeMarkup, renderH5ChromeMarkup, loadTask, ensureArtboardLoaded });
+  $('#compare').onclick = studio.compare;
+  $('#confirm').onclick = () => studio.componentAction() || (studio.selection() && isEditable() ? studio.scopeDialog() : confirmOrCreateDraft());
   $('#return-draft').onclick = () => switchVersion(app.manifest.currentVersionId);
   $('#open-reference').onclick = () => {
     const confirmed = app.manifest?.versions.find((v) => v.status === 'confirmed');

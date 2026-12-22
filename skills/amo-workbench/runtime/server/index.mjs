@@ -1,3 +1,5 @@
+import { studio, candidate, submitDesign } from './studio.mjs';
+import { previewBridge, temporaryStorage } from '../web/preview-bridge.js';
 import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -84,11 +86,11 @@ async function readJsonBody(req) {
 /**
  * 注入极简同源桥接脚本，仅拦截 window.open 以便详情链接在工作台 iframe 内无缝跳转。
  */
-function injectPrototypeBridge(html) {
+function injectPrototypeBridge(html, extra = '') {
   const bridge = `<script>(function(){if(window.__amoWorkbenchBridged)return;window.__amoWorkbenchBridged=true;var origOpen=window.open;window.open=function(url){try{var u=new URL(url,location.href);if(u.hash){parent.postMessage({type:"amo-prototype-route",hash:u.hash},"*");return null;}}catch(e){}return origOpen?origOpen.apply(window,arguments):null;};})();</script>`;
   // 仅检查文档开头，避免匹配脚本模板里的 <header> 或 <head>。保留 doctype 以维持标准模式。
   const prefix = /^(?:\s|<!--[\s\S]*?-->|<!doctype\s[^>]*>|<html(?:\s[^>]*)?>)*(?:<head(?:\s[^>]*)?>)?/i;
-  return html.replace(prefix, match => match + bridge);
+  return html.replace(prefix, match => match + extra + bridge);
 }
 
 export function createWorkbenchServer({ orcaClient } = {}) {
@@ -218,6 +220,25 @@ export function createWorkbenchServer({ orcaClient } = {}) {
         return sendJson(res, 200, { ok: true, ...state, manifest: { ...state.manifest, orcaSessionId: state.orcaSessionId } });
       }
 
+      if (method === 'GET' && subPath === '/studio') {
+        return sendJson(res, 200, await studio(taskId, url.searchParams.get('version'), url.searchParams.get('surface')));
+      }
+      const item = subPath.match(/^\/studio\/([\w.-]+)\/(\d+)\/([a-f0-9]{64})\.html$/);
+      if (method === 'GET' && item) {
+        const html = await candidate(taskId, item[1], Number(item[2]), item[3]);
+        res.writeHead(200, {
+          'Content-Type': MIME_TYPES['.html'], 'Cache-Control': 'no-store',
+          'Content-Security-Policy': "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'"
+        });
+        const memory = '<script>(' + temporaryStorage.toString() + ')()</script>';
+        return res.end(injectPrototypeBridge(html.toString(), memory) + '<script>(' + previewBridge.toString() + ')()</script>');
+      }
+      if (method === 'POST' && subPath === '/studio') {
+        const result = await submitDesign(taskId, await readJsonBody(req), req.headers['if-match'], orca, req.socket.localPort);
+        broadcast(taskId, 'task_updated', { taskId });
+        return sendJson(res, 200, { ok: true, ...result });
+      }
+
       if (method === 'GET' && subPath === '/design') {
         const designDoc = await readDesignDoc(taskId);
         return sendJson(res, 200, { ok: true, designDoc });
@@ -280,7 +301,8 @@ export function createWorkbenchServer({ orcaClient } = {}) {
             ? { 'Content-Disposition': `attachment; filename="${encodeURIComponent(taskId)}-${versionId}.html"` }
             : {})
         });
-        res.end(download ? html : injectPrototypeBridge(html));
+        const viewport = url.searchParams.get('studio') === '1' ? '<script>(' + previewBridge.toString() + ')()</script>' : '';
+        res.end(download ? html : injectPrototypeBridge(html) + viewport);
         return;
       }
 

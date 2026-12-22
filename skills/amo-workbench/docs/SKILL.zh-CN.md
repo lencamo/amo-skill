@@ -2,7 +2,7 @@
 
 # amo-workbench
 
-版本 `0.4.0`。仅用于用户明确要求操作 Amo 设计工作台，或继续此前明确启用的同一设计任务。支持小程序与 H5 视觉探索、恢复决定、复审状态、管理原型和交接确认稿。普通预览、独立 HTML 和无关任务默认跳过。
+版本 `0.6.0`。仅用于用户明确要求操作 Amo 设计工作台，或继续此前明确启用的同一设计任务。支持小程序与 H5 视觉探索、恢复决定、复审状态、管理原型和交接确认稿。普通预览、独立 HTML 和无关任务默认跳过。
 
 ## 启用条件
 
@@ -15,7 +15,7 @@
 在本技能目录使用 Node 20+ 执行 `node scripts/launcher.mjs`，后接下列命令。
 
 1. 运行 `list --view brief`，按项目、标题和目录匹配任务。编辑前消除歧义。已有任务用 `open --task <id>`，通过首选浏览器核对版本、页面和端。仅查看、对比或截图时到此为止，不写任务文件。
-2. 设计时阅读[设计流程](../references/design-workflow.md)，用 `amo-preview` 制作和核验原型。仅探索备选方案时阅读[视觉探索](../references/visual-exploration.md)，多页或整套复审时阅读[设计复审](../references/design-review.md)。
+2. 设计时阅读[设计流程](../references/design-workflow.md)，用 `amo-preview` 制作和核验原型。扩展状态或复用界面时，随画板清单维护[状态与组件引用](../references/components.md)。探索备选方案或组合预览时阅读[视觉探索](../references/visual-exploration.md)，多页或整套复审时阅读[设计复审](../references/design-review.md)。
 3. 登记、记录、发布或确认前阅读[操作约定](../references/workbench-contract.md)。用户要求实施后才将明确确认的依据交给 `amo-implement`。
 
 ## 输出

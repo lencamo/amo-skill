@@ -15,7 +15,9 @@ async function verify() {
   const bytes = await fs.readFile(new URL('bundle.json', base));
   const { version, hashes } = JSON.parse(bytes);
   for (const file of ['package.json', 'bin/amo-workbench.mjs', 'web/app.js', 'web/index.html',
-    'web/styles.css', 'server/index.mjs', 'server/local.mjs', 'server/store.mjs', 'server/orca.mjs', 'server/design-flow.mjs', 'server/design-review.mjs']) {
+    'web/styles.css', 'server/index.mjs', 'server/local.mjs', 'server/store.mjs', 'server/orca.mjs', 'server/design-flow.mjs', 'server/design-review.mjs',
+    'server/studio.mjs', 'web/studio.js', 'web/studio.css', 'web/preview-bridge.js',
+    'web/component-model.js', 'web/components.js', 'web/components.css']) {
     if (hash(await fs.readFile(new URL(file, base))) !== hashes[file]) throw new Error('运行包校验失败 ' + file);
   }
   if (JSON.parse(await fs.readFile(new URL('package.json', base))).version !== version) {

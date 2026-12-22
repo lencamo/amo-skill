@@ -24,7 +24,7 @@
     {
       "name": "amo-workbench",
       "description": "Use only for explicit requests to use the Amo design workbench (工作台), or to continue the same design task after explicit opt-in. Explore mini program and H5 designs, resume decisions, review states, manage prototypes and hand off approvals. Skip ordinary UI previews, standalone HTML, and unrelated tasks.",
-      "version": "0.4.0",
+      "version": "0.6.0",
       "category": "workflow",
       "source": "./skills/amo-workbench",
       "homepage": "https://github.com/lencamo/amo-skill"

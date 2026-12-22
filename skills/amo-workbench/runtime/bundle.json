@@ -1,16 +1,23 @@
 {
-  "version": "0.6.0",
+  "version": "0.8.1",
   "hashes": {
-    "package.json": "7f9c36c1b37ccf4f40785237d75e5b81ed76d20a4f3fa207ccd01e99043c0cc8",
+    "package.json": "f5529d361cf6f0b7d5e313a81685b4ed0f19e1a473739e869b6af99c47ee39fa",
     "bin/amo-workbench.mjs": "66e83dd896628b033ca947d94c0e8b0bf9d14c33e4c986bb7d54f9bd8c3232d6",
-    "server/index.mjs": "09857896d922fbe1b1a2f9ec481602972a22ec8ea0a839d082315f9c57f48993",
+    "server/index.mjs": "4e93883cd9667507beb76499d9cb4a5ce637f41547ce7103e4c5d8db297e44db",
     "server/local.mjs": "dd30ea0798b42be64ce36a4f953713a69eefdf6ccad885cdd25e6970f007b0fe",
     "server/store.mjs": "acf56de208313721d8783800bc29a58bfe6d6ae0b7dac840a417dd4d214697ba",
     "server/orca.mjs": "88e976b07b404be905d2f8a1b28722b7b0e7dd1033aa61e85e467a3c37a36424",
-    "server/design-flow.mjs": "b1c1dcea10618293fd292f88de9d9703b4245c871397afa599ad8bfd744330b2",
+    "server/design-flow.mjs": "3617b8e1a55a8a0af59b5d81007562bbf4f220a6bc29312abefa3a0e46ce27c2",
     "server/design-review.mjs": "91384e149365261774206a81f7d99f6c3cf3a40666d269c7d70398d3f81aa0d0",
-    "web/app.js": "86888536c481655ccd420209cd3ed49f83b957df3a02533f9e643543b06a7336",
-    "web/index.html": "ebf004cdae922fe22bded1683ceac7b13e23e24fec6c773b301375a8478a425d",
+    "server/studio.mjs": "f058ebc50c322b9c76449bf767fda99f2a277aa7d7069eddfb119beb4bdd6801",
+    "web/studio.js": "4fb0602d2757349a51fdf62238d7de14291bf6b3225ff2efd58e85448b60c274",
+    "web/studio.css": "dcd1bc752d57118fe7202ce48d689ffb649f9d2aa10f5217f2cb32f3e21ab753",
+    "web/preview-bridge.js": "977e8ad49387f0bbdc889799f2dd07ecedfd6184daf1ddc2b61932a83c43c4d6",
+    "web/component-model.js": "9a2eeb4c6de2f940bb4ab9bb87134ba329503899a3396254538113aba5627ef8",
+    "web/components.js": "f0ebcf632f2770beba317b6aafe16ef0a0eb97e1d17d1da2757e2b76b2f30550",
+    "web/components.css": "3d8adbf797ac4689976e034af9bb40cf79509cb319193b7dababf6da4dcf0528",
+    "web/app.js": "2e13146313d520897eb8d8209d6c7360b72e2107794122ccc018d223388c09e6",
+    "web/index.html": "d26314caf324f7e2a8f3a19781b7e9e4ee1ce71bcf43f1706d78ecac59471fad",
     "web/styles.css": "66d6b14e6d982cfe80b9742d9bdb6bf6ea0b8bbfd1dda1f19e6e247e9f1e0dec"
   }
 }
